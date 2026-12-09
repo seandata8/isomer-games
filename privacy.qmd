@@ -13,12 +13,17 @@ Play, including **HangX**, **Amazing Mammal Quiz** and **Acey-Deucy**
 
 ## Information we collect
 
-The Apps do not collect, store or share any personal information. You can play
-without creating an account, and we do not ask for your name, email address,
-location, contacts or any other personal data.
+The Apps do not collect, transmit or share any personal information. You can
+play without creating an account, and the Apps do not access your email
+address, location, contacts or any other personal data. The Apps do not use
+the internet.
 
-Any game progress or settings are stored only on your device. They are never
-sent to us, and they are removed when you uninstall the App.
+Some games let you type a player name (for example, to show whose turn it is
+or to keep score between players). You can use any name or nickname you like.
+These names, along with game progress, scores and settings, are stored only on
+your device. They are never sent to us or anyone else, and they are removed
+when you uninstall the App. In HangX you can also delete saved names at any
+time from the Settings screen.
 
 ## Third-party services
 

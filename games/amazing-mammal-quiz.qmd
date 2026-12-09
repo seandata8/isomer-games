@@ -10,7 +10,7 @@ pagetitle: "Amazing Mammal Quiz"
 ::: {}
 # Amazing Mammal Quiz
 
-[How well do you know the world's mammals?]{.tagline}
+[Can you name the mammal in the photo?]{.tagline}
 
 [Coming soon to Google Play]{.coming-soon}
 
@@ -22,15 +22,27 @@ pagetitle: "Amazing Mammal Quiz"
 
 ## About the game
 
-From tiny shrews to giant blue whales, mammals are some of the most amazing
-animals on Earth. Amazing Mammal Quiz tests your knowledge with fun questions
-and teaches you something new along the way.
+From tiny shrews to giant whales, mammals are some of the most amazing animals
+on Earth. Amazing Mammal Quiz shows you a photo and four possible names. Pick
+the right one!
+
+Each level has ten animals. Name all ten to unlock the next level. At the end
+of every level you can look back over each question and its answer, so you
+learn something new every time you play.
+
+## Levels
+
+- **Beginner, Intermediate and Expert** levels, getting harder as you go
+- **Bonus levels** unlock as you finish 5, 10, 15 and 25 levels: the *Name Game*
+  (Easy, Medium and Hard) and, for true experts, *Naming the Shrew*
 
 ## Features
 
-- Fun facts about mammals from around the world
+- **Over 1,100 mammal photos** from around the world
+- Animals from every major group: rodents, primates, carnivores, bats, hoofed
+  mammals, marsupials, sea mammals, insect-eaters, rabbits and more
 - Great for kids, students and animal lovers
-- Play offline, anytime
+- No ads, no account, and it works offline
 
 ## Support
 

@@ -10,26 +10,50 @@ pagetitle: "HangX"
 ::: {}
 # HangX
 
-[A fresh take on the classic word-guessing game.]{.tagline}
+[The crossing-word guessing game for 2 or 3 players.]{.tagline}
 
 [Coming soon to Google Play]{.coming-soon}
 
 <!-- When the app is live, replace the line above with:
-[Get it on Google Play](https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME){.btn-play}
+[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.seandata8.hangx){.btn-play}
 -->
 :::
 :::
 
 ## About the game
 
-HangX challenges you to uncover a hidden word one letter at a time. Pick your
-letters carefully: every wrong guess brings you closer to losing the round.
+HangX turns the classic word-guessing game into a battle of wits. Every player
+hides a secret word, and all the words cross on one shared letter. Take turns
+guessing letters, but watch out: a letter shows up in *every* word that has it,
+including yours! When all the letters of a word are showing, that player is
+out. The last player left wins.
+
+Pass the phone around and play with 2 or 3 friends or family members.
+
+## How to play
+
+**Setting up.** Player 1 writes a secret word and picks one of its letters as
+the crossing letter. The other players write secret words that use that letter.
+
+**On your turn,** either:
+
+- **Guess a letter.** It appears in every word that has it. Then it's the next player's turn.
+- **Guess a word.** Get it right and that player is out. Get it wrong and your turn ends.
+
+**Knock someone out, go again.** Whenever your turn puts another player out, you get another turn.
+
+**Player perks.** Player 1 picks the crossing letter, Player 2 goes first, and
+Player 3 gets one Free Guess: a word guess that doesn't end your turn.
 
 ## Features
 
-- Hundreds of words to guess
-- Simple, clean design that's easy to pick up
-- Play offline, anytime
+- **2 or 3 players** passing one phone
+- **Tournament mode:** play rounds until someone reaches a target score. The more of your own word is still hidden when you put a player out, the more points you earn
+- **A dictionary of over 188,000 words** checks every secret word
+- **Six color themes**, including the dark Midnight theme
+- **Saved player names**, so returning players can pick their name with one tap
+- **Vibration** when letters land, which you can switch off
+- No ads, no account, and it works offline
 
 ## Support
 

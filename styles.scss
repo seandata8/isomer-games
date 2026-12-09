@@ -89,8 +89,13 @@ $border-radius: 0.75rem;
   }
 
   p {
-    flex-grow: 1;
     color: #55536e;
+    margin-bottom: 0.75rem;
+  }
+
+  /* keep the badge and button lined up at the bottom of every card */
+  p:has(.coming-soon) {
+    margin-top: auto;
   }
 }
 

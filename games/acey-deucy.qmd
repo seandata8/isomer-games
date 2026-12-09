@@ -10,26 +10,35 @@ pagetitle: "Acey-Deucy"
 ::: {}
 # Acey-Deucy
 
-[The classic game, ready to play wherever you are.]{.tagline}
+[The classic backgammon-family race game, with the famous 1-2 roll.]{.tagline}
 
 [Coming soon to Google Play]{.coming-soon}
 
 <!-- When the app is live, replace the line above with:
-[Get it on Google Play](https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME){.btn-play}
+[Get it on Google Play](https://play.google.com/store/apps/details?id=com.monktues.blogspot.aceydeucy){.btn-play}
 -->
 :::
 :::
 
 ## About the game
 
-Acey-Deucy is a timeless game of luck and strategy. Learn the rules in a
-minute, then see how long you can keep your winning streak going.
+Acey-Deucy is a race game in the backgammon family, long popular with sailors.
+Roll the dice and race all your pieces around the board and off the other end
+before your opponent does.
+
+What makes Acey-Deucy special is the **acey-deucy roll**: when you roll a 1 and
+a 2, you play it, then choose *any* double you like and play that too, and then
+roll again. One lucky roll can turn the whole game around!
 
 ## Features
 
-- Easy to learn, hard to put down
-- Clean, simple design
-- Play offline, anytime
+- **Play a friend or the computer:** pass-and-play with two people, or take on the bot
+- **Three starting positions:** Acey-Deucy, classic Backgammon and Nackgammon
+- **Choose your rules:** Acey-Deucy rules with the special 1-2 roll, or standard Backgammon rules
+- **Score history:** keep track of wins and losses between players
+- **Continue game:** pick up an unfinished game where you left off
+- Dice rolling sounds, built for landscape play on phones and tablets
+- No ads, no account, and it works offline
 
 ## Support
 

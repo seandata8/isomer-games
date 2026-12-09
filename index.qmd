@@ -19,7 +19,7 @@ Small, friendly games for your Android phone or tablet. Quick to learn, fun to r
 
 ### HangX
 
-A fresh take on the classic word-guessing game. Guess the letters before you run out of chances.
+A crossing-word guessing game for 2 or 3 players on one phone. Hide your word, uncover theirs, and be the last one standing.
 
 [Coming soon to Google Play]{.coming-soon}
 
@@ -31,7 +31,7 @@ A fresh take on the classic word-guessing game. Guess the letters before you run
 
 ### Amazing Mammal Quiz
 
-How well do you know the animal kingdom? Test yourself with questions about the world's mammals.
+Can you name the mammal in the photo? Over 1,100 pictures, from shrews to whales, across beginner, intermediate and expert levels.
 
 [Coming soon to Google Play]{.coming-soon}
 
@@ -43,7 +43,7 @@ How well do you know the animal kingdom? Test yourself with questions about the 
 
 ### Acey-Deucy
 
-The classic game of Acey-Deucy, ready to play wherever you are.
+The classic backgammon-family race game with the famous 1-2 roll. Play a friend or the computer, with Backgammon and Nackgammon setups too.
 
 [Coming soon to Google Play]{.coming-soon}
 

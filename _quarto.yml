@@ -1,0 +1,49 @@
+project:
+  type: website
+  output-dir: _site
+  # Only render the website pages, not other files in the repo
+  render:
+    - "*.qmd"
+    - "games/*.qmd"
+  resources:
+    - images/
+
+website:
+  title: "Isomer Games"
+  description: "Small, friendly games for Android from Isomer Games."
+  site-url: https://seandata8.github.io/isomer-games/
+  favicon: images/logo.svg
+  page-navigation: false
+  navbar:
+    logo: images/logo.svg
+    logo-alt: "Isomer Games logo"
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Games
+        menu:
+          - href: games/hangx.qmd
+            text: HangX
+          - href: games/amazing-mammal-quiz.qmd
+            text: Amazing Mammal Quiz
+          - href: games/acey-deucy.qmd
+            text: Acey-Deucy
+      - href: about.qmd
+        text: About
+      - href: privacy.qmd
+        text: Privacy
+  page-footer:
+    left: "© 2026 Isomer Games"
+    right:
+      - text: Privacy Policy
+        href: privacy.qmd
+      - text: Contact
+        href: about.qmd#contact
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+    toc: false
+    page-layout: full
+    smooth-scroll: true

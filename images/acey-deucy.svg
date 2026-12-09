@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Acey-Deucy icon">
+  <rect width="100" height="100" rx="22" fill="#c0392b"/>
+  <g transform="rotate(-12 38 52)">
+    <rect x="18" y="24" width="38" height="54" rx="5" fill="#fff"/>
+    <text x="37" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="28" fill="#22203a">A</text>
+  </g>
+  <g transform="rotate(12 62 52)">
+    <rect x="44" y="24" width="38" height="54" rx="5" fill="#fff" stroke="#c0392b" stroke-width="1.5"/>
+    <text x="63" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="28" fill="#c0392b">2</text>
+  </g>
+</svg>

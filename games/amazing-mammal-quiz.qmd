@@ -1,0 +1,40 @@
+---
+pagetitle: "Amazing Mammal Quiz"
+---
+
+::: {.narrow}
+
+::: {.game-header}
+![](../images/amazing-mammal-quiz.svg){fig-alt="Amazing Mammal Quiz icon"}
+
+::: {}
+# Amazing Mammal Quiz
+
+[How well do you know the world's mammals?]{.tagline}
+
+[Coming soon to Google Play]{.coming-soon}
+
+<!-- When the app is live, replace the line above with:
+[Get it on Google Play](https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME){.btn-play}
+-->
+:::
+:::
+
+## About the game
+
+From tiny shrews to giant blue whales, mammals are some of the most amazing
+animals on Earth. Amazing Mammal Quiz tests your knowledge with fun questions
+and teaches you something new along the way.
+
+## Features
+
+- Fun facts about mammals from around the world
+- Great for kids, students and animal lovers
+- Play offline, anytime
+
+## Support
+
+Questions or feedback? See our [contact information](../about.qmd#contact).
+Read our [Privacy Policy](../privacy.qmd).
+
+:::

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Isomer Games">
+  <rect width="100" height="100" rx="22" fill="#5b3fd1"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round">
+    <polygon points="38,22 54,31 54,49 38,58 22,49 22,31"/>
+    <polygon points="62,42 78,51 78,69 62,78 46,69 46,51"/>
+  </g>
+  <circle cx="38" cy="22" r="6" fill="#ff8a3d"/>
+  <circle cx="62" cy="78" r="6" fill="#ff8a3d"/>
+</svg>

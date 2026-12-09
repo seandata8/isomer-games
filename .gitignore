@@ -1,0 +1,10 @@
+# Quarto
+/.quarto/
+/_site/
+**/*.quarto_ipynb
+
+# Python / IDE
+.venv/
+__pycache__/
+.idea/
+.DS_Store

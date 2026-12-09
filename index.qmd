@@ -1,0 +1,53 @@
+---
+pagetitle: "Fun little games for Android"
+---
+
+::: {.hero}
+![](images/logo.svg){fig-alt="Isomer Games logo"}
+
+# Isomer Games
+
+Small, friendly games for your Android phone or tablet. Quick to learn, fun to replay.
+:::
+
+## Our Games {.section-title}
+
+::: {.game-grid}
+
+::: {.game-card}
+![](images/hangx.svg){fig-alt="HangX icon"}
+
+### HangX
+
+A fresh take on the classic word-guessing game. Guess the letters before you run out of chances.
+
+[Coming soon to Google Play]{.coming-soon}
+
+[Learn more](games/hangx.qmd){.btn-outline}
+:::
+
+::: {.game-card}
+![](images/amazing-mammal-quiz.svg){fig-alt="Amazing Mammal Quiz icon"}
+
+### Amazing Mammal Quiz
+
+How well do you know the animal kingdom? Test yourself with questions about the world's mammals.
+
+[Coming soon to Google Play]{.coming-soon}
+
+[Learn more](games/amazing-mammal-quiz.qmd){.btn-outline}
+:::
+
+::: {.game-card}
+![](images/acey-deucy.svg){fig-alt="Acey-Deucy icon"}
+
+### Acey-Deucy
+
+The classic game of Acey-Deucy, ready to play wherever you are.
+
+[Coming soon to Google Play]{.coming-soon}
+
+[Learn more](games/acey-deucy.qmd){.btn-outline}
+:::
+
+:::

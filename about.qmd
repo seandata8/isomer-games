@@ -1,0 +1,27 @@
+---
+title: "About Isomer Games"
+pagetitle: "About"
+---
+
+::: {.narrow}
+
+Isomer Games is an independent studio making small, friendly games for Android.
+We like games that are quick to learn, fun to replay, and free of clutter.
+
+In chemistry, *isomers* are molecules made of the same atoms arranged in
+different ways. That's how we think about games too: familiar ideas,
+rearranged into something new.
+
+## Our games
+
+- [HangX](games/hangx.qmd)
+- [Amazing Mammal Quiz](games/amazing-mammal-quiz.qmd)
+- [Acey-Deucy](games/acey-deucy.qmd)
+
+## Contact {#contact}
+
+Have a question, found a bug, or have an idea for a new game? We'd love to hear from you.
+
+Email: [seandata8@gmail.com](mailto:seandata8@gmail.com)
+
+:::

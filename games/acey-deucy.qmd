@@ -1,0 +1,39 @@
+---
+pagetitle: "Acey-Deucy"
+---
+
+::: {.narrow}
+
+::: {.game-header}
+![](../images/acey-deucy.svg){fig-alt="Acey-Deucy icon"}
+
+::: {}
+# Acey-Deucy
+
+[The classic game, ready to play wherever you are.]{.tagline}
+
+[Coming soon to Google Play]{.coming-soon}
+
+<!-- When the app is live, replace the line above with:
+[Get it on Google Play](https://play.google.com/store/apps/details?id=YOUR.PACKAGE.NAME){.btn-play}
+-->
+:::
+:::
+
+## About the game
+
+Acey-Deucy is a timeless game of luck and strategy. Learn the rules in a
+minute, then see how long you can keep your winning streak going.
+
+## Features
+
+- Easy to learn, hard to put down
+- Clean, simple design
+- Play offline, anytime
+
+## Support
+
+Questions or feedback? See our [contact information](../about.qmd#contact).
+Read our [Privacy Policy](../privacy.qmd).
+
+:::

@@ -1,0 +1,46 @@
+---
+title: "Privacy Policy"
+pagetitle: "Privacy Policy"
+date: 2026-12-09
+date-format: long
+---
+
+::: {.narrow}
+
+This Privacy Policy applies to all apps published by Isomer Games on Google
+Play, including **HangX**, **Amazing Mammal Quiz** and **Acey-Deucy**
+(together, "the Apps").
+
+## Information we collect
+
+The Apps do not collect, store or share any personal information. You can play
+without creating an account, and we do not ask for your name, email address,
+location, contacts or any other personal data.
+
+Any game progress or settings are stored only on your device. They are never
+sent to us, and they are removed when you uninstall the App.
+
+## Third-party services
+
+The Apps do not include advertising, analytics or other third-party services
+that collect data about you.
+
+Google Play, which you use to download the Apps, may collect information under
+[Google's Privacy Policy](https://policies.google.com/privacy).
+
+## Children's privacy
+
+The Apps are suitable for all ages. Because we do not collect any personal
+information, we do not knowingly collect information from children under 13.
+
+## Changes to this policy
+
+If we change this policy, we will post the updated version on this page and
+update the date above.
+
+## Contact us
+
+If you have any questions about this Privacy Policy, please
+[contact us](about.qmd#contact).
+
+:::

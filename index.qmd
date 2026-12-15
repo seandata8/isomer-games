@@ -15,15 +15,15 @@ Small, friendly games for your Android phone or tablet. Quick to learn, fun to r
 ::: {.game-grid}
 
 ::: {.game-card}
-![](images/hangx.svg){fig-alt="HangX icon"}
+![](images/wordx.svg){fig-alt="WordX icon"}
 
-### HangX
+### WordX
 
 A crossing-word guessing game for 2 or 3 players on one phone. Hide your word, uncover theirs, and be the last one standing.
 
 [Coming soon to Google Play]{.coming-soon}
 
-[Learn more](games/hangx.qmd){.btn-outline}
+[Learn more](games/wordx.qmd){.btn-outline}
 :::
 
 ::: {.game-card}

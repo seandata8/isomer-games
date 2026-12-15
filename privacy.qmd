@@ -1,14 +1,14 @@
 ---
 title: "Privacy Policy"
 pagetitle: "Privacy Policy"
-date: 2026-12-09
+date: 2026-12-15
 date-format: long
 ---
 
 ::: {.narrow}
 
 This Privacy Policy applies to all apps published by Isomer Games on Google
-Play, including **HangX**, **Amazing Mammal Quiz** and **Acey-Deucy**
+Play, including **WordX**, **Amazing Mammal Quiz** and **Acey-Deucy**
 (together, "the Apps").
 
 ## Information we collect
@@ -22,7 +22,7 @@ Some games let you type a player name (for example, to show whose turn it is
 or to keep score between players). You can use any name or nickname you like.
 These names, along with game progress, scores and settings, are stored only on
 your device. They are never sent to us or anyone else, and they are removed
-when you uninstall the App. In HangX you can also delete saved names at any
+when you uninstall the App. In WordX you can also delete saved names at any
 time from the Settings screen.
 
 ## Third-party services

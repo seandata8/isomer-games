@@ -1,28 +1,28 @@
 ---
-pagetitle: "HangX"
+pagetitle: "WordX"
 ---
 
 ::: {.narrow}
 
 ::: {.game-header}
-![](../images/hangx.svg){fig-alt="HangX icon"}
+![](../images/wordx.svg){fig-alt="WordX icon"}
 
 ::: {}
-# HangX
+# WordX
 
 [The crossing-word guessing game for 2 or 3 players.]{.tagline}
 
 [Coming soon to Google Play]{.coming-soon}
 
 <!-- When the app is live, replace the line above with:
-[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.seandata8.hangx){.btn-play}
+[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.seandata8.wordx){.btn-play}
 -->
 :::
 :::
 
 ## About the game
 
-HangX turns the classic word-guessing game into a battle of wits. Every player
+WordX turns the classic word-guessing game into a battle of wits. Every player
 hides a secret word, and all the words cross on one shared letter. Take turns
 guessing letters, but watch out: a letter shows up in *every* word that has it,
 including yours! When all the letters of a word are showing, that player is

@@ -22,8 +22,8 @@ website:
         text: Home
       - text: Games
         menu:
-          - href: games/hangx.qmd
-            text: HangX
+          - href: games/wordx.qmd
+            text: WordX
           - href: games/amazing-mammal-quiz.qmd
             text: Amazing Mammal Quiz
           - href: games/acey-deucy.qmd

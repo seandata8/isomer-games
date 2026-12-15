@@ -14,7 +14,7 @@ rearranged into something new.
 
 ## Our games
 
-- [HangX](games/hangx.qmd)
+- [WordX](games/wordx.qmd)
 - [Amazing Mammal Quiz](games/amazing-mammal-quiz.qmd)
 - [Acey-Deucy](games/acey-deucy.qmd)
 

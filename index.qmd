@@ -7,7 +7,7 @@ pagetitle: "Fun little games for Android"
 
 # Isomer Games
 
-Small, friendly games for your Android phone or tablet. Quick to learn, fun to replay.
+Small, friendly games for your Android phone or tablet. Quick to learn, fun to play again and again.
 :::
 
 ## Our Games {.section-title}

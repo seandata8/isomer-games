@@ -9,14 +9,14 @@ project:
     - images/
 
 website:
-  title: "Isomer Games"
-  description: "Small, friendly games for Android from Isomer Games."
+  title: "Isomer Games Studio"
+  description: "Small, friendly games for Android from Isomer Games Studio."
   site-url: https://seandata8.github.io/isomer-games/
   favicon: images/logo.svg
   page-navigation: false
   navbar:
     logo: images/logo.svg
-    logo-alt: "Isomer Games logo"
+    logo-alt: "Isomer Games Studio logo: the bullvalene molecule"
     left:
       - href: index.qmd
         text: Home
@@ -33,7 +33,7 @@ website:
       - href: privacy.qmd
         text: Privacy
   page-footer:
-    left: "© 2026 Isomer Games"
+    left: "© 2026 Isomer Games Studio"
     right:
       - text: Privacy Policy
         href: privacy.qmd

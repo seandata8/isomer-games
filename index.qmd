@@ -3,11 +3,13 @@ pagetitle: "Fun little games for Android"
 ---
 
 ::: {.hero}
-![](images/logo.svg){fig-alt="Isomer Games logo"}
+![](images/logo.svg){fig-alt="Isomer Games Studio logo: the bullvalene molecule"}
 
-# Isomer Games
+# Isomer Games Studio
 
 Small, friendly games for your Android phone or tablet. Quick to learn, fun to play again and again.
+
+[Our logo is bullvalene, a molecule that can rearrange itself 1,209,600 different ways.]{.logo-fact}
 :::
 
 ## Our Games {.section-title}

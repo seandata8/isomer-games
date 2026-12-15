@@ -7,7 +7,7 @@ date-format: long
 
 ::: {.narrow}
 
-This Privacy Policy applies to all apps published by Isomer Games on Google
+This Privacy Policy applies to all apps published by Isomer Games Studio on Google
 Play, including **WordX**, **Amazing Mammal Quiz** and **Acey-Deucy**
 (together, "the Apps").
 

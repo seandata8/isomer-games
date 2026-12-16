@@ -26,6 +26,8 @@ website:
             text: WordX
           - href: games/amazing-mammal-quiz.qmd
             text: Amazing Mammal Quiz
+          - href: games/rum-runner.qmd
+            text: Rum-Runner
           - href: games/acey-deucy.qmd
             text: Acey-Deucy
       - href: about.qmd

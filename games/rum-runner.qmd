@@ -1,0 +1,64 @@
+---
+pagetitle: "Rum-Runner"
+---
+
+::: {.narrow}
+
+::: {.game-header}
+![](../images/rum-runner.svg){fig-alt="Rum-Runner icon"}
+
+::: {}
+# Rum-Runner
+
+[A rummy race for scoundrels.]{.tagline}
+
+[Coming soon to Google Play]{.coming-soon}
+
+<!-- When the app is live, replace the line above with:
+[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.seandata8.rumrunner){.btn-play}
+-->
+:::
+:::
+
+## About the game
+
+Race to unload your cargo of cards before the computer unloads its own. Pack
+your cards into casks, but beware: your rival can top up your cask with a card
+of their own and roll the whole thing away. Your treasure is never truly
+yours, and no lead is ever safe.
+
+## How to play
+
+A **cask** is a set (3 or more cards of one rank) or a run (3 or more in a
+row, in one suit).
+
+**On your turn,** draw until you hold one card more than your target, then do
+one thing:
+
+- **Discard** a card.
+- **Lay down a cask** in front of you.
+- **Steal:** add one or more cards to one of your rival's casks, and the whole cask moves to your side.
+
+**Your target** is 7 minus the casks in front of you, and never below 3. The
+more casks you have, the fewer cards you hold.
+
+**To win,** be the first to get rid of all your cards. You can only go out if
+you already have at least 2 casks.
+
+New to the game? [Learn to play, step by step](https://seandata8.github.io/rum-runner/).
+
+## Features
+
+- **Play the computer** at four levels: Beginner, Casual, Advanced and Expert
+- **See how the game swung:** after each game, a chart shows both players' chances of winning, turn by turn
+- **Drag your cards** into any order you like
+- **Upright or sideways:** the table fits your phone either way
+- **Vibration** when you play a card, lay down a cask or someone steals one
+- No ads, no account, and it works offline
+
+## Support
+
+Questions or feedback? See our [contact information](../about.qmd#contact).
+Read our [Privacy Policy](../privacy.qmd).
+
+:::

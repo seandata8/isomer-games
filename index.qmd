@@ -41,6 +41,18 @@ Can you name the mammal in the photo? Over 1,100 pictures, from shrews to whales
 :::
 
 ::: {.game-card}
+![](images/rum-runner.svg){fig-alt="Rum-Runner icon"}
+
+### Rum-Runner
+
+A rummy race against the computer. Pack your cards into casks, steal your rival's, and be the first to empty your hand.
+
+[Coming soon to Google Play]{.coming-soon}
+
+[Learn more](games/rum-runner.qmd){.btn-outline}
+:::
+
+::: {.game-card}
 ![](images/acey-deucy.svg){fig-alt="Acey-Deucy icon"}
 
 ### Acey-Deucy

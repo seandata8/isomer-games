@@ -16,6 +16,7 @@ rearranged into something new.
 
 - [WordX](games/wordx.qmd)
 - [Amazing Mammal Quiz](games/amazing-mammal-quiz.qmd)
+- [Rum-Runner](games/rum-runner.qmd)
 - [Acey-Deucy](games/acey-deucy.qmd)
 
 ## Contact {#contact}

@@ -45,9 +45,23 @@ $border-radius: 0.75rem;
     margin: 0 auto;
   }
 
-  img {
+  img,
+  .spinning-logo {
     width: 96px;
     height: 96px;
+  }
+
+  // the logo is solid, not slightly see-through like the text
+  p:has(> img),
+  p:has(> .spinning-logo) {
+    opacity: 1;
+  }
+
+  .spinning-logo {
+    background: #4a2545;
+    border-radius: 22%;
+    vertical-align: middle;
+    cursor: pointer;
   }
 
   .logo-fact {

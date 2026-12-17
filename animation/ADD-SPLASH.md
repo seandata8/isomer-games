@@ -97,16 +97,7 @@ Ask the user before installing anything on their phone.
 
 Checked on Dec 17 2026. Look at the code before relying on them.
 
-**Rum-Runner** (`rum-runner-app`): has the first-launch splash, with an older `IsomerSplash.java` that has no replay.
-Replace that file (step 2) and add the button; step 3 is done. The button goes in `MainActivity.openSettings()`, after
-"Privacy policy":
-
-```java
-s.button(ChunkyButton.NAVY, "Watch the intro", () -> IsomerSplash.show(this));
-```
-
-`tools/sync-splash.sh` only copies the page, so make it copy the Java file as well. Update the `IsomerSplash` line in its
-`CLAUDE.md`. These steps haven't been tried in this game yet.
+**Rum-Runner** (`rum-runner-app`): done and committed. The button is in Settings.
 
 **WordX** (`HangX`, package `com.blogspot.monktues.hangx`): these steps were tried on a scratch copy, on Android 10 and
 17, and worked. There is no `assets` folder yet.

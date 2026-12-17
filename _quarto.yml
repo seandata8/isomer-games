@@ -7,6 +7,8 @@ project:
     - "games/*.qmd"
   resources:
     - images/
+    - animation/fluorobullvalene-spin.js
+    - animation/spin-hero-logo.js
 
 website:
   title: "Isomer Games Studio"
@@ -16,7 +18,7 @@ website:
   page-navigation: false
   navbar:
     logo: images/logo.svg
-    logo-alt: "Isomer Games Studio logo: the bullvalene molecule"
+    logo-alt: "Isomer Games Studio logo: the fluorobullvalene molecule"
     left:
       - href: index.qmd
         text: Home

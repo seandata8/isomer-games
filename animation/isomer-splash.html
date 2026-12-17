@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Isomer Game</title>
+<!--
+  The Isomer Games splash screen: a telegraph key taps out AN ISOMER GAME in Morse code, and the letters of
+  A MORSE ENIGMA rearrange to spell it. One self-contained file, no sound, no network.
+  In a browser: click to replay; add #t=5 to freeze a moment, or #still for the finished picture.
+  In an app: IsomerSplash.java shows it, and the page calls IsomerSplash.ready() and IsomerSplash.done().
+  It must also run on old Android 10 WebViews (Chrome 91), so no roundRect() or at().
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #4A2545; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  canvas { position: absolute; left: 0; top: 0; }
+</style>
+<canvas id="logo" aria-hidden="true"></canvas>
+<canvas id="art" role="img" aria-label="A Morse enigma: a telegraph key taps out a code, and the letters rearrange into An Isomer Game"></canvas>
+<script>
+// the spinning bullvalene logo, from bullvalene-spin.js
+(function () {
+  'use strict';
+  var ATOMS = [[-0.0,24.47,-17.14],[-0.0,32.5,10.7],[0.0,16.26,30.43],[0.0,-11.87,28.92],[23.74,8.92,-22.98],[29.66,-13.21,-11.66],[14.61,-26.39,8.19],[-23.73,8.92,-22.98],[-29.67,-13.22,-11.66],[-14.62,-26.39,8.18]];   // [atom][xyz] in the logo pose, z towards the viewer
+  var AXIS = [-8e-05,0.8191,-0.57365];
+  // atoms: 0 apex; arm a = 1+3a (next to apex), 2+3a, 3+3a (in the 3-ring)
+  var HEX = { c: '#FFF7EA', y: '#FFD36E', o: '#EE9A6B', g: '#9FC6A8' };
+  var LOGO = ['c', 'o', 'o', 'c', 'g', 'g', 'c', 'y', 'y', 'c'].map(function (k) {
+    var n = parseInt(HEX[k].slice(1), 16); return [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+  });
+  var R1 = 4.6, R2 = 2.485, OFF = 3.04, CX = 50, CY = 53.1;      // stick sizes from the logo
+  var TURN = 8;
+
+  function add(a, b, t) { return [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t]; }
+  function rotate(v, k, th) {
+    var c = Math.cos(th), s = Math.sin(th), d = (k[0] * v[0] + k[1] * v[1] + k[2] * v[2]) * (1 - c);
+    return [v[0] * c + (k[1] * v[2] - k[2] * v[1]) * s + k[0] * d, v[1] * c + (k[2] * v[0] - k[0] * v[2]) * s + k[1] * d,
+            v[2] * c + (k[0] * v[1] - k[1] * v[0]) * s + k[2] * d];
+  }
+  function sceneAt(time) {
+    var X = ATOMS.map(function (a) { return rotate(a, AXIS, 2 * Math.PI * time / TURN); }), out = [];
+    function put(i, j, r, o) { out.push({ a: add(X[i], o, 1), b: add(X[j], o, 1), r: r, ca: LOGO[i], cb: LOGO[j] }); }
+    function single(i, j) { put(i, j, R1, [0, 0, 0]); }
+    for (var a = 0; a < 3; a++) {
+      var u = 1 + 3 * a, v = u + 1, w = u + 2, dx = X[v][0] - X[u][0], dy = X[v][1] - X[u][1], l = Math.sqrt(dx * dx + dy * dy);
+      single(0, u); single(v, w); single(w, 3 + 3 * ((a + 1) % 3));
+      put(u, v, R2, [-dy / l * OFF, dx / l * OFF, 0]); put(u, v, R2, [dy / l * OFF, -dx / l * OFF, 0]);
+    }
+    return out;
+  }
+
+  // ---- drawing: every pixel finds the nearest stick; flat colour with the logo's light and dark stripes
+  var MAX = 16;
+  var FRAG = 'precision highp float;uniform vec4 A[' + MAX + '];uniform vec3 B[' + MAX + '];uniform vec3 P[' + MAX + '];uniform vec3 Q[' + MAX + '];' +
+    'uniform vec2 size;uniform vec4 bg;' +
+    'vec4 hit(vec2 uv){float best=-1e5;vec3 n=vec3(0.),col=vec3(0.),ax=vec3(0.);float far=0.;' +
+    'for(int i=0;i<' + MAX + ';i++){vec3 a=A[i].xyz,b=B[i];float r=A[i].w;if(r<=0.)continue;' +
+    'vec3 ba=b-a,oa=vec3(uv,200.)-a;float baba=dot(ba,ba),bard=-ba.z,baoa=dot(ba,oa),rdoa=-oa.z,oaoa=dot(oa,oa);' +
+    'float k2=baba-bard*bard,k1=baba*rdoa-baoa*bard,k0=baba*oaoa-baoa*baoa-r*r*baba,h=k1*k1-k2*k0,t=-1.,y=0.;' +
+    'if(h>=0.&&k2>1e-4){t=(-k1-sqrt(h))/k2;y=baoa+t*bard;if(y<=0.||y>=baba)t=-1.;}' +
+    'if(t<0.){for(int e=0;e<2;e++){vec3 oc=e==0?oa:vec3(uv,200.)-b;float q=-oc.z,g=q*q-dot(oc,oc)+r*r;' +
+    'if(g>0.){float s=-q-sqrt(g);if(t<0.||s<t){t=s;y=e==0?0.:baba;}}}}' +
+    'if(t>0.&&200.-t>best){best=200.-t;vec3 p=vec3(uv,200.-t);float m=clamp(y/baba,0.,1.);n=(p-a-ba*m)/r;far=clamp((-best)/34.,0.,1.);ax=ba/sqrt(baba);col=m<.5?P[i]:Q[i];}}' +
+    'if(best<-1e4)return bg;' +
+    // stripes run along each stick, on the side nearer a light at the upper right, as in the logo
+    'float e=length(ax.xy);vec2 d=vec2(-ax.y,ax.x)/max(e,1e-4);float k=dot(d,vec2(.438,.899));' +
+    'float w=dot(n.xy,d)*(k<0.?-1.:1.),f=smoothstep(.04,.24,abs(k))*smoothstep(.10,.45,e);' +
+    'if(w<-.44)col*=1.-.18*f;else if(abs(w-.4)<.3)col=mix(col,vec3(1.),.28*f);' +
+    'col=mix(col,vec3(.29,.145,.27),.28*far);return vec4(col,1.);}' +
+    'void main(){vec4 c=vec4(0.);for(int i=0;i<3;i++)for(int j=0;j<3;j++){' +
+    'vec2 f=(gl_FragCoord.xy+(vec2(float(i),float(j))-1.)/3.)/size*100.;c+=hit(vec2(f.x-' + CX.toFixed(1) + ',f.y-' + (100 - CY).toFixed(1) + '));}gl_FragColor=c/9.;}';
+
+  function Player(canvas) {
+    var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+    if (!gl) return null;
+    var prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (s) {
+      var sh = gl.createShader(s[0]); gl.shaderSource(sh, s[1]); gl.compileShader(sh); gl.attachShader(prog, sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    });
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.linkProgram(prog); gl.useProgram(prog);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    var U = {}; ['A', 'B', 'P', 'Q', 'size', 'bg'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    this.draw = function (time) {
+      var s = sceneAt(time), a = [], b = [], p = [], q = [];
+      for (var i = 0; i < MAX; i++) {
+        var k = s[i] || { a: [0, 0, 0], b: [0, 0, 0], r: 0, ca: [0, 0, 0], cb: [0, 0, 0] };
+        a.push(k.a[0], k.a[1], k.a[2], k.r); b.push.apply(b, k.b); p.push.apply(p, k.ca); q.push.apply(q, k.cb);
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform4fv(U.A, a); gl.uniform3fv(U.B, b); gl.uniform3fv(U.P, p); gl.uniform3fv(U.Q, q);
+      gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform4f(U.bg, 0, 0, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+  }
+
+  function start(canvas) {
+    var player;
+    if (!canvas.hasAttribute('width')) {
+      var px = Math.round((canvas.clientWidth || 200) * Math.min(2, window.devicePixelRatio || 1)); canvas.width = canvas.height = px;
+    }
+    player = new Player(canvas); if (!player.draw) return;
+    player.draw(0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || canvas.hasAttribute('data-still')) return;
+    var t0 = null; requestAnimationFrame(function tick(t) {
+      if (t0 === null) t0 = t; player.draw((t - t0) / 1000); requestAnimationFrame(tick);
+    });
+  }
+  window.BullvaleneSpin = { Player: Player, scene: sceneAt, turn: TURN, step: TURN, steps: 1, start: start };
+  document.querySelectorAll('canvas[data-bullvalene-spin]').forEach(start);
+})();
+</script>
+<script>
+(() => {
+  // ---- timing, in seconds. UNIT is the length of one dot; a dash is 3 dots, and the gap inside a letter is 1 dot.
+  // Real Morse leaves 3 dots between letters and 7 between words; these are stretched so that the pauses are easy to see.
+  const TAP = .9, UNIT = .05, LETTER_GAP = 6, WORD_GAP = 11, PAUSE = .4, MOVE = 1.1, STAGGER = .16;
+  const SPEED = 1.2;                                    // plays everything this much faster than the times above
+  const HOLD = 1.2;                                     // real seconds that the finished picture stays before the game opens
+
+  const COLOUR = ['#FFF7EA', '#FFD36E', '#EE9A6B'], INK = '#3D1F38', TO = ['AN', 'ISOMER', 'GAME'];
+  const MORSE = { A: '.-', E: '.', G: '--.', I: '..', M: '--', N: '-.', O: '---', R: '.-.', S: '...' };
+  const GLYPHS = {"A": "M9 6.84Q9.34 7.51 9.36 7.99Q9.38 8.46 9.07 8.83Q8.75 9.19 8.06 9.54Q6.98 10.06 6.39 9.85Q5.8 9.64 5.29 8.55L-0.02 -2.5L-5.28 8.56Q-5.81 9.61 -6.4 9.82Q-6.99 10.02 -8.06 9.52Q-8.75 9.19 -9.08 8.82Q-9.4 8.45 -9.36 7.96Q-9.33 7.47 -8.98 6.77L-1.88 -7.99Q-1.61 -8.53 -1.09 -8.85Q-0.56 -9.18 0.01 -9.18Q0.41 -9.18 0.76 -9.03Q1.11 -8.89 1.4 -8.62Q1.69 -8.35 1.87 -7.96ZM-4.56 5.3 -2.88 1.8H2.88L4.54 5.3Z", "E": "M-4.83 9.71Q-5.81 9.71 -6.24 9.41Q-6.67 9.12 -6.77 8.64Q-6.86 8.15 -6.86 7.63V-7.13Q-6.86 -8.3 -6.4 -8.74Q-5.94 -9.18 -4.75 -9.18H5.46Q6 -9.18 6.46 -9.08Q6.92 -8.98 7.21 -8.55Q7.5 -8.12 7.5 -7.11Q7.5 -6.12 7.21 -5.69Q6.91 -5.27 6.44 -5.17Q5.97 -5.07 5.43 -5.07H-2.76V-1.6H2.81Q3.35 -1.6 3.76 -1.51Q4.17 -1.42 4.41 -1.05Q4.66 -0.68 4.66 0.21Q4.66 1.05 4.41 1.43Q4.17 1.81 3.74 1.89Q3.31 1.96 2.76 1.96H-2.76V5.6H5.46Q6 5.6 6.46 5.7Q6.92 5.8 7.21 6.23Q7.5 6.66 7.5 7.66Q7.5 8.65 7.21 9.08Q6.91 9.5 6.44 9.61Q5.97 9.71 5.43 9.71Z", "G": "M0.86 9.9Q-1.13 9.9 -2.83 9.15Q-4.54 8.4 -5.82 7.05Q-7.1 5.7 -7.81 3.9Q-8.52 2.09 -8.52 -0.02Q-8.52 -2.03 -7.79 -3.74Q-7.07 -5.45 -5.76 -6.73Q-4.46 -8.01 -2.71 -8.73Q-0.97 -9.46 1.08 -9.46Q1.94 -9.46 2.9 -9.3Q3.85 -9.15 4.77 -8.82Q5.68 -8.5 6.36 -8.03Q6.89 -7.68 7.31 -7.29Q7.74 -6.91 7.74 -6.37Q7.76 -6.09 7.62 -5.76Q7.49 -5.43 7.24 -5.06Q6.82 -4.46 6.4 -4.18Q5.97 -3.9 5.58 -3.9Q5.35 -3.9 5.05 -4.05Q4.76 -4.19 4.26 -4.5Q4 -4.66 3.49 -4.86Q2.98 -5.06 2.33 -5.2Q1.67 -5.35 0.95 -5.35Q-0.59 -5.35 -1.8 -4.66Q-3.02 -3.98 -3.71 -2.75Q-4.4 -1.53 -4.41 0.05Q-4.4 1.67 -3.69 2.95Q-2.98 4.24 -1.76 4.99Q-0.54 5.75 0.97 5.75Q1.53 5.75 2.08 5.7Q2.63 5.64 3.16 5.52Q3.69 5.4 4.12 5.21V1.92H1.21Q0.78 1.92 0.4 1.84Q0.03 1.75 -0.19 1.38Q-0.41 1.01 -0.41 0.15Q-0.41 -0.72 -0.17 -1.09Q0.07 -1.46 0.46 -1.54Q0.85 -1.62 1.27 -1.62H6.38Q7.28 -1.6 7.65 -1.3Q8.03 -0.99 8.13 -0.55Q8.23 -0.11 8.23 0.4V6.3Q8.23 6.95 7.65 7.64Q7.06 8.32 6.03 8.84Q5.38 9.18 4.56 9.41Q3.75 9.65 2.82 9.77Q1.89 9.9 0.86 9.9Z", "I": "M-0.02 9.71Q-1.01 9.71 -1.43 9.41Q-1.86 9.12 -1.96 8.64Q-2.06 8.15 -2.06 7.63V-7.13Q-2.06 -7.65 -1.96 -8.12Q-1.86 -8.59 -1.43 -8.89Q-1 -9.18 0.01 -9.18Q1.01 -9.18 1.43 -8.89Q1.85 -8.59 1.95 -8.12Q2.05 -7.65 2.05 -7.11V7.66Q2.05 8.18 1.94 8.65Q1.84 9.12 1.41 9.41Q0.99 9.71 -0.02 9.71Z", "M": "M-7.84 9.69Q-8.8 9.69 -9.22 9.4Q-9.65 9.11 -9.76 8.64Q-9.86 8.17 -9.86 7.61V-7.14Q-9.86 -7.65 -9.76 -8.11Q-9.65 -8.57 -9.22 -8.86Q-8.79 -9.16 -7.79 -9.16Q-7.09 -9.16 -6.75 -9.07Q-6.41 -8.98 -6.24 -8.84Q-6.07 -8.7 -5.9 -8.5L0.18 -0.3H-0.21L5.88 -8.5Q6.11 -8.76 6.32 -8.9Q6.53 -9.03 6.87 -9.1Q7.22 -9.16 7.82 -9.16Q8.8 -9.16 9.23 -8.86Q9.66 -8.57 9.76 -8.09Q9.87 -7.62 9.87 -7.09V7.67Q9.87 8.17 9.76 8.64Q9.66 9.11 9.23 9.4Q8.8 9.69 7.8 9.69Q6.82 9.69 6.4 9.39Q5.97 9.09 5.86 8.61Q5.76 8.13 5.76 7.61V-2.01L1.73 3.69Q1.63 3.81 1.44 4.04Q1.25 4.26 0.91 4.43Q0.57 4.6 -0.01 4.6Q-0.6 4.6 -0.94 4.43Q-1.28 4.26 -1.47 4.05Q-1.65 3.83 -1.78 3.67L-5.78 -1.99V7.67Q-5.78 8.17 -5.88 8.64Q-5.99 9.11 -6.42 9.4Q-6.84 9.69 -7.84 9.69Z", "N": "M-6.12 9.7Q-7.07 9.7 -7.5 9.4Q-7.92 9.11 -8.03 8.63Q-8.13 8.16 -8.13 7.63V-7.2Q-8.13 -7.71 -8.03 -8.15Q-7.92 -8.59 -7.47 -8.88Q-7.03 -9.16 -6.05 -9.16Q-5.06 -9.16 -4.68 -8.93Q-4.31 -8.69 -4 -8.3L3.88 2.54V-7.2Q3.88 -7.71 4 -8.15Q4.11 -8.59 4.54 -8.88Q4.97 -9.16 5.95 -9.16Q6.95 -9.16 7.36 -8.86Q7.78 -8.57 7.88 -8.09Q7.99 -7.62 7.99 -7.09V7.65Q7.99 8.17 7.87 8.64Q7.76 9.11 7.32 9.4Q6.88 9.7 5.89 9.7Q5.13 9.7 4.72 9.57Q4.31 9.44 4.02 9.04L-4.05 -1.86V7.65Q-4.05 8.17 -4.15 8.64Q-4.26 9.11 -4.69 9.4Q-5.12 9.7 -6.12 9.7Z", "O": "M0.12 9.96Q-1.83 9.96 -3.54 9.22Q-5.24 8.48 -6.54 7.17Q-7.83 5.85 -8.57 4.12Q-9.3 2.39 -9.3 0.42Q-9.3 -1.61 -8.59 -3.39Q-7.88 -5.17 -6.61 -6.51Q-5.35 -7.85 -3.68 -8.61Q-2.01 -9.36 -0.1 -9.36Q1.86 -9.36 3.56 -8.63Q5.27 -7.89 6.55 -6.57Q7.83 -5.24 8.56 -3.48Q9.29 -1.72 9.29 0.32Q9.29 2.3 8.58 4.04Q7.86 5.79 6.6 7.13Q5.33 8.46 3.67 9.21Q2.02 9.96 0.12 9.96ZM-0.02 5.85Q1.06 5.85 2.01 5.43Q2.96 5 3.67 4.25Q4.38 3.5 4.78 2.49Q5.18 1.47 5.18 0.31Q5.18 -0.84 4.77 -1.85Q4.36 -2.86 3.65 -3.62Q2.93 -4.39 2 -4.82Q1.06 -5.25 -0 -5.25Q-1.07 -5.25 -2 -4.82Q-2.94 -4.39 -3.66 -3.63Q-4.37 -2.86 -4.78 -1.85Q-5.19 -0.84 -5.19 0.32Q-5.19 1.45 -4.78 2.46Q-4.37 3.47 -3.65 4.23Q-2.94 4.99 -2.01 5.42Q-1.08 5.85 -0.02 5.85Z", "R": "M-4.9 9.69Q-5.89 9.69 -6.31 9.39Q-6.74 9.1 -6.84 8.62Q-6.94 8.13 -6.94 7.61V-7.14Q-6.94 -7.65 -6.83 -8.12Q-6.73 -8.59 -6.3 -8.88Q-5.87 -9.18 -4.87 -9.18H0.73Q1.86 -9.18 3.01 -8.77Q4.17 -8.36 5.14 -7.53Q6.12 -6.7 6.71 -5.46Q7.31 -4.21 7.31 -2.52Q7.31 -1.38 6.97 -0.32Q6.63 0.74 5.95 1.62Q5.27 2.5 4.28 3.14Q3.29 3.78 1.98 4.06H-2.83V7.64Q-2.83 8.16 -2.94 8.63Q-3.04 9.1 -3.47 9.39Q-3.89 9.69 -4.9 9.69ZM6.5 9.15Q5.5 9.89 4.9 9.73Q4.31 9.57 3.65 8.67L-1.1 1.87L3.53 1.27L7.01 6.26Q7.46 6.92 7.58 7.38Q7.7 7.84 7.44 8.24Q7.18 8.65 6.5 9.15ZM-2.83 -0.01H0.93Q1.3 -0.01 1.7 -0.15Q2.11 -0.28 2.44 -0.59Q2.77 -0.9 2.99 -1.38Q3.21 -1.86 3.21 -2.54Q3.21 -3.31 2.89 -3.88Q2.56 -4.45 2 -4.76Q1.43 -5.07 0.68 -5.07H-2.83Z", "S": "M-0.05 9.97Q-1.49 9.97 -2.56 9.62Q-3.62 9.27 -4.36 8.76Q-5.1 8.26 -5.54 7.78Q-5.98 7.3 -6.14 7.05Q-6.59 6.47 -6.71 6.01Q-6.82 5.56 -6.59 5.1Q-6.36 4.65 -5.78 4.12Q-5.22 3.61 -4.72 3.57Q-4.21 3.53 -3.73 3.83Q-3.25 4.12 -2.79 4.67Q-2.13 5.47 -1.5 5.78Q-0.87 6.09 -0.16 6.09Q0.73 6.09 1.35 5.86Q1.97 5.64 2.3 5.17Q2.63 4.7 2.63 3.98Q2.63 3.38 2.18 3.01Q1.73 2.65 0.99 2.38Q0.25 2.12 -0.66 1.86Q-1.57 1.61 -2.47 1.25Q-3.07 1.03 -3.65 0.71Q-4.23 0.39 -4.73 -0.02Q-5.23 -0.43 -5.6 -1Q-5.97 -1.57 -6.18 -2.3Q-6.39 -3.02 -6.39 -3.96Q-6.39 -5.56 -5.6 -6.79Q-4.81 -8.03 -3.41 -8.75Q-2.02 -9.47 -0.23 -9.47Q0.99 -9.47 1.9 -9.26Q2.81 -9.05 3.43 -8.75Q4.05 -8.45 4.42 -8.17Q4.79 -7.88 4.92 -7.73Q5.68 -7.02 5.75 -6.52Q5.83 -6.01 5.18 -5.12Q4.5 -4.19 3.84 -4.08Q3.19 -3.97 2.34 -4.54Q2.02 -4.84 1.7 -5.08Q1.37 -5.33 0.92 -5.47Q0.48 -5.61 -0.26 -5.61Q-0.67 -5.61 -1.05 -5.49Q-1.43 -5.37 -1.7 -5.15Q-1.98 -4.93 -2.14 -4.62Q-2.3 -4.31 -2.3 -3.94Q-2.3 -3.31 -1.89 -2.93Q-1.47 -2.55 -0.78 -2.33Q-0.08 -2.1 0.77 -1.9Q1.61 -1.69 2.5 -1.42Q3.31 -1.16 4.07 -0.77Q4.84 -0.38 5.43 0.22Q6.03 0.82 6.39 1.71Q6.75 2.61 6.75 3.89Q6.75 5.51 6.13 6.68Q5.5 7.84 4.48 8.57Q3.46 9.29 2.27 9.63Q1.08 9.97 -0.05 9.97Z"};   // the letters as shapes (Fredoka semibold), centred, at their drawn size
+  for (const c in GLYPHS) GLYPHS[c] = new Path2D(GLYPHS[c]);
+
+  // Two arrangements, in design units; each is scaled to fit the screen. slide: how far things move at the end, which
+  // puts the finished words in the middle.
+  const TALL = { W: 360, H: 720, from: [['A MORSE', 262], ['ENIGMA', 312]], rows: [[['AN'], 428], [['ISOMER'], 512], [['GAME'], 596]],
+    logo: { size: 170, y: 127 }, key: 676, slide: { words: -145, key: -105 } };
+  const WIDE = { W: 720, H: 360, from: [['A MORSE ENIGMA', 146]], rows: [[['AN', 'ISOMER', 'GAME'], 232]],
+    logo: { size: 136, y: 66 }, key: 324, slide: { words: -34, key: -22 } };
+
+  const clamp = x => Math.max(0, Math.min(1, x)), ease = x => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+
+  // one line of letters, centred on cx, with a space as wide as GAP letters
+  function line(text, cx, y, pitch, gap) {
+    const wide = [...text].reduce((w, c) => w + (c === ' ' ? gap : 1), 0) * pitch; let x = cx - wide / 2 + pitch / 2; const out = [];
+    for (const c of text) { if (c === ' ') { x += gap * pitch; continue; } out.push({ c, x, y }); x += pitch; }
+    return out;
+  }
+
+  // when each dot and dash starts and stops, and when each letter sets off
+  let u = 0; const codes = [], marks = [];
+  TO.forEach((word, w) => [...word].forEach((c, i) => {
+    if (codes.length) u += i ? LETTER_GAP : WORD_GAP;
+    codes.push({ c, w, marks: [...MORSE[c]].map((s, k) => { if (k) u += 1; const m = { s, on: TAP + u * UNIT, off: TAP + (u += s === '-' ? 3 : 1) * UNIT }; marks.push(m); return m; }) });
+  }));
+  codes.forEach((l, n) => { l.go = TAP + u * UNIT + PAUSE + n * STAGGER; });
+  const LAND = codes[codes.length - 1].go + MOVE, END = LAND + .7;
+
+  function arrange(L) {
+    const start = [].concat(...L.from.map(([text, y]) => line(text, L.W / 2, y, 48, .5)));
+    const places = [].concat(...L.rows.map(([words, y]) => line(words.join(' '), L.W / 2, y, 54, .5)));
+    L.end = codes.map((l, n) => ({ ...l, x: places[n].x, y: places[n].y })); L.tiles = [];
+    for (const c of new Set(start.map(l => l.c))) {      // pair equal letters so that they travel the least
+      const s = start.filter(l => l.c === c), e = L.end.filter(l => l.c === c); let best = null;
+      (function go(left, got, cost) {
+        if (!left.length) { if (!best || cost < best.cost) best = { cost, got }; return; }
+        left.forEach((x, i) => { const f = s[got.length]; go(left.filter((_, j) => j !== i), [...got, x], cost + (f.x - x.x) ** 2 + (f.y - x.y) ** 2); });
+      })(e, [], 0);
+      s.forEach((f, i) => { const l = best.got[i]; L.tiles.push({ f, l, bow: L === WIDE ? 0 : (l.x - f.x) * .35, rise: L === WIDE ? (l.x - f.x) * .12 : 0 }); });
+    }
+  }
+  arrange(TALL); arrange(WIDE);
+
+  // ---- drawing ----
+  const art = document.getElementById('art'), logo = document.getElementById('logo'), g = art.getContext('2d');
+  let L, scale, left, top, R, player = null, shrink = 1;
+  try { player = new BullvaleneSpin.Player(logo); if (!player.draw) player = null; } catch (e) { player = null; }      // no WebGL: go on without the logo
+  function logoSize() { const px = L.logo.size * scale; logo.width = logo.height = Math.round(Math.min(420, px * Math.min(2, R / scale)) / shrink); }
+  function fit() {
+    const w = innerWidth, h = innerHeight, d = devicePixelRatio || 1;
+    L = w > h ? WIDE : TALL; scale = Math.min(w / L.W, h / L.H); left = (w - L.W * scale) / 2; top = (h - L.H * scale) / 2; R = scale * d;
+    art.width = Math.round(w * d); art.height = Math.round(h * d); art.style.width = w + 'px'; art.style.height = h + 'px';
+    const px = L.logo.size * scale; logo.style.width = logo.style.height = px + 'px';
+    logo.style.left = (w - px) / 2 + 'px'; logo.style.top = top + L.logo.y * scale - px / 2 + 'px'; logoSize();
+  }
+
+  function pill(c, x, y, w, h, r) {
+    g.fillStyle = c; g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); g.fill();
+  }
+  // the telegraph key, seen from the side. down: 0 = resting, 1 = pressed
+  function key(x, y, down) {
+    g.save(); g.translate(x, y);
+    pill('#8A4C1B', -72, 4, 144, 12, 5); pill('#C98443', -72, 0, 144, 11, 5);                        // wooden base
+    pill('#C9983C', 18, -13, 12, 14, 2); pill('#FFF7EA', 20, -15, 8, 4, 1.5);                       // contact under the arm
+    pill('#C9983C', -56, -12, 12, 13, 2);                                                            // stop at the back
+    g.fillStyle = '#C9983C'; g.beginPath(); g.moveTo(-26, 1); g.lineTo(-19, -32); g.lineTo(-7, -32); g.lineTo(0, 1); g.fill();   // stand
+    g.save(); g.translate(-13, -25); g.rotate((-5 + 8.5 * down) * Math.PI / 180);                    // the arm rocks on the stand
+    pill('#FFD36E', -47, -4, 108, 8, 4); pill('#FFE7AE', -43, -3, 100, 2.4, 1.2);
+    pill('#C9983C', -40, -11, 6, 20, 2); pill('#C9983C', 34, 3, 6, 6, 1.5);                          // screw, and the contact on the arm
+    pill('#C9983C', 55, -11, 5, 9, 1); pill('#B9603A', 43, -17, 29, 8, 4); pill('#EE9A6B', 45, -24, 25, 11, 5.5);   // knob
+    g.restore();
+    g.fillStyle = '#FFF7EA'; g.beginPath(); g.arc(-13, -25, 3.2, 0, 7); g.fill();
+    g.restore();
+  }
+
+  const DOT = 6.5, size = s => s === '-' ? 14.5 : DOT;
+  function show(t) {
+    const fade = clamp(t / .35), close = ease((t - LAND + .7) / 1.4), rows = L.slide.words * close, d = R / scale;
+    if (player) player.draw(t);
+    logo.style.opacity = fade;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, art.width, art.height); g.setTransform(R, 0, 0, R, left * d, top * d);
+    g.globalAlpha = fade; key(L.W / 2, L.key + L.slide.key * close, Math.max(...marks.map(m => Math.min(clamp((t - m.on + .02) / .025), clamp((m.off + .025 - t) / .025)))));
+    for (const l of L.end) {
+      const y = l.y + rows, seen = clamp((t - l.marks[0].on) / .12), lit = Math.sin(Math.PI * clamp((t - l.go - MOVE * .8) / .35));
+      g.strokeStyle = COLOUR[l.w]; g.globalAlpha = .35 * seen; g.lineWidth = 1.5; g.beginPath(); g.arc(l.x, y, 20, 0, 7); g.stroke();    // the empty place
+      let x = l.x - (l.marks.reduce((w, m) => w + size(m.s), 0) + 3.5 * (l.marks.length - 1)) / 2; g.globalAlpha = 1;
+      for (const m of l.marks) {
+        if (t > m.on) { const w = DOT + (size(m.s) - DOT) * clamp((t - m.on) / (m.off - m.on)), h = DOT + 2 * lit; pill(COLOUR[l.w], x - lit * .6, y - 32 - h / 2, w + lit * 1.2, h, h / 2 - .01); }
+        x += size(m.s) + 3.5;
+      }
+    }
+    g.globalAlpha = fade;
+    const moving = q => t > q.l.go && t < q.l.go + MOVE;
+    for (const over of [false, true]) for (const q of L.tiles) if (moving(q) === over) {                  // letters in flight pass over the others
+      const { f, l, bow, rise } = q, e = ease((t - l.go) / MOVE), up = Math.sin(Math.PI * e), z = 1 + .12 * up;
+      g.save(); g.translate(f.x + (l.x - f.x) * e + bow * up * .5, f.y + (l.y + rows - f.y) * e - Math.abs(rise) * up); g.scale(z, z);
+      g.fillStyle = COLOUR[l.w]; g.beginPath(); g.arc(0, 0, 21, 0, 7); g.fill(); g.fillStyle = INK; g.fill(GLYPHS[l.c]); g.restore();
+    }
+  }
+
+  // ---- playing ----
+  const app = window.IsomerSplash, hash = location.hash.slice(1), frozen = /^t=/.test(hash) ? +hash.slice(2) : null;
+  const still = hash === 'still' || (frozen === null && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  let t = 0, last = null, held = 0, told = false, slow = 0;
+  const at = () => frozen !== null ? frozen : still ? END : Math.min(t, END);
+  const tellDone = () => { if (app && !told) { told = true; app.done(); } };
+  fit(); show(at()); addEventListener('resize', () => { fit(); show(at()); });
+  if (app) app.ready();
+  if (!app) addEventListener('click', () => { t = 0; });
+  if (frozen === null && still) setTimeout(tellDone, 2000);
+  else if (frozen === null) requestAnimationFrame(function tick(now) {
+    const dt = last === null ? 0 : Math.min(.25, (now - last) / 1000); last = now;           // (a pause, such as a phone call, doesn't skip ahead)
+    t += dt * SPEED; slow = slow * .9 + dt * .1;
+    if (slow > .028 && shrink < 4) { shrink *= 1.6; slow = 0; logoSize(); }                  // a slow phone: draw the logo more coarsely
+    const spin = t; show(Math.min(t, END)); if (t > END && player) player.draw(spin);        // the logo keeps turning at the end
+    if (t >= END && (held += dt) > HOLD) { tellDone(); if (app) return; }
+    if (t < END) held = 0;
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+</html>

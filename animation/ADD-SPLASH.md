@@ -120,8 +120,8 @@ ScreenHelper.onBack(this, () -> {
 });
 ```
 
-**Amazing Mammal Quiz** (`AmazingMammalQuiz`): done and tested, though it may not be committed yet. It has no settings
-screen, so the button is at the bottom of How to Play. Its `IsomerSplash.java` is slightly older than the one here and
+**Amazing Mammal Quiz** (`AmazingMammalQuiz`): done, tested and committed. It has no settings screen, so
+the button is at the bottom of How to Play. Its `IsomerSplash.java` is slightly older than the one here and
 works fine there, so there's no need to replace it.
 
 **Acey-Deucy** (`AceyDeucey`): **it doesn't build at the moment**, with or without the splash, so that comes first. The

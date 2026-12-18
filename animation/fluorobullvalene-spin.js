@@ -40,7 +40,7 @@
   // ---- drawing: every pixel finds the nearest stick; flat colour with the logo's light and dark stripes
   var MAX = 16;
   var FRAG = 'precision highp float;uniform vec4 A[' + MAX + '];uniform vec3 B[' + MAX + '];uniform vec3 P[' + MAX + '];uniform vec3 Q[' + MAX + '];' +
-    'uniform vec2 size;uniform vec4 bg;' +
+    'uniform vec2 size;uniform vec4 bg;uniform float zoom;' +
     'vec4 hit(vec2 uv){float best=-1e5;vec3 n=vec3(0.),col=vec3(0.),ax=vec3(0.);float far=0.;' +
     'for(int i=0;i<' + MAX + ';i++){vec3 a=A[i].xyz,b=B[i];float r=A[i].w;if(r<=0.)continue;' +
     'vec3 ba=b-a,oa=vec3(uv,200.)-a;float baba=dot(ba,ba),bard=-ba.z,baoa=dot(ba,oa),rdoa=-oa.z,oaoa=dot(oa,oa);' +
@@ -56,7 +56,7 @@
     'if(w<-.44)col*=1.-.18*f;else if(abs(w-.4)<.3)col=mix(col,vec3(1.),.28*f);' +
     'col=mix(col,vec3(.29,.145,.27),.28*far);return vec4(col,1.);}' +
     'void main(){vec4 c=vec4(0.);for(int i=0;i<3;i++)for(int j=0;j<3;j++){' +
-    'vec2 f=(gl_FragCoord.xy+(vec2(float(i),float(j))-1.)/3.)/size*100.;c+=hit(vec2(f.x-' + CX.toFixed(1) + ',f.y-' + (100 - CY).toFixed(1) + '));}gl_FragColor=c/9.;}';
+    'vec2 f=(gl_FragCoord.xy+(vec2(float(i),float(j))-1.)/3.)/size*100.;c+=hit((f-50.)*zoom+vec2(' + (50 - CX).toFixed(1) + ',' + (CY - 50).toFixed(1) + '));}gl_FragColor=c/9.;}';
 
   function Player(canvas) {
     var gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
@@ -71,16 +71,19 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'p'); gl.linkProgram(prog); gl.useProgram(prog);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['A', 'B', 'P', 'Q', 'size', 'bg'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
-    this.draw = function (time) {
-      var s = sceneAt(time), a = [], b = [], p = [], q = [];
+    var U = {}, zoom = 1; ['A', 'B', 'P', 'Q', 'size', 'bg', 'zoom'].forEach(function (k) { U[k] = gl.getUniformLocation(prog, k); });
+    // zoom > 1 shows more around the molecule (a bigger canvas can then hold the same size of logo)
+    this.setZoom = function (z) { zoom = z; };
+    this.draw = function (time) { this.drawSticks(sceneAt(time)); };
+    this.drawSticks = function (s) {
+      var a = [], b = [], p = [], q = [];
       for (var i = 0; i < MAX; i++) {
         var k = s[i] || { a: [0, 0, 0], b: [0, 0, 0], r: 0, ca: [0, 0, 0], cb: [0, 0, 0] };
         a.push(k.a[0], k.a[1], k.a[2], k.r); b.push.apply(b, k.b); p.push.apply(p, k.ca); q.push.apply(q, k.cb);
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform4fv(U.A, a); gl.uniform3fv(U.B, b); gl.uniform3fv(U.P, p); gl.uniform3fv(U.Q, q);
-      gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform4f(U.bg, 0, 0, 0, 0);
+      gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform4f(U.bg, 0, 0, 0, 0); gl.uniform1f(U.zoom, zoom);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   }
@@ -97,6 +100,8 @@
       if (t0 === null) t0 = t; player.draw((t - t0) / 1000); requestAnimationFrame(tick);
     });
   }
-  window.BullvaleneSpin = { Player: Player, scene: sceneAt, turn: TURN, step: TURN, steps: 1, start: start };
+  window.BullvaleneSpin = { Player: Player, scene: sceneAt, turn: TURN, step: TURN, steps: 1, start: start,
+    // for fluorobullvalene-egg.js
+    parts: { ATOMS: ATOMS, AXIS: AXIS, LOGO: LOGO, R1: R1, R2: R2, OFF: OFF, rotate: rotate } };
   document.querySelectorAll('canvas[data-bullvalene-spin]').forEach(start);
 })();

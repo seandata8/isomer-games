@@ -69,5 +69,6 @@ The classic backgammon-family race game with the famous 1-2 roll. Play a friend 
 ```{=html}
 <!-- the spinning logo in the banner -->
 <script src="animation/fluorobullvalene-spin.js"></script>
+<script src="animation/fluorobullvalene-egg.js"></script>
 <script src="animation/spin-hero-logo.js"></script>
 ```

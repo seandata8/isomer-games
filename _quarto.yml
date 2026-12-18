@@ -8,6 +8,7 @@ project:
   resources:
     - images/
     - animation/fluorobullvalene-spin.js
+    - animation/fluorobullvalene-egg.js
     - animation/spin-hero-logo.js
 
 website:

@@ -97,7 +97,8 @@ Ask the user before installing anything on their phone.
 
 Checked on Dec 17 2026. Look at the code before relying on them.
 
-**Rum-Runner** (`rum-runner-app`): done and committed. The button is in Settings.
+**Rum-Runner** (`rum-runner-app`): done and committed. The button is at the end of How to play, after "Privacy
+policy": the user moved both there from Settings on Dec 17 2026.
 
 **WordX** (`HangX`, package `com.blogspot.monktues.hangx`): these steps were tried on a scratch copy, on Android 10 and
 17, and worked. There is no `assets` folder yet.

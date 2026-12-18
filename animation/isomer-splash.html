@@ -9,7 +9,7 @@
   In a browser: click to replay; add #t=5 to freeze a moment, #still for the finished picture, or #replay to try "Watch the intro".
   In an app: IsomerSplash.java shows it, and the page calls IsomerSplash.ready() and IsomerSplash.done().
   #replay is "Watch the intro": it doesn't close by itself but waits for a tap, which the app passes to tap(x, y).
-  There a tap on the logo plays the easter egg (all four isomers), and it says "Here are all four isomers".
+  There a tap on the logo plays the easter egg (all four isomers), with "Here are all four isomers" under it.
   It must also run on old Android 10 WebViews (Chrome 91), so no roundRect() or at().
 -->
 <style>
@@ -228,9 +228,9 @@
   // Two arrangements, in design units; each is scaled to fit the screen. slide: how far things move at the end, which
   // puts the finished words in the middle.
   const TALL = { W: 360, H: 720, from: [['A MORSE', 262], ['ENIGMA', 312]], rows: [[['AN'], 428], [['ISOMER'], 512], [['GAME'], 596]],
-    logo: { size: 170, y: 127 }, key: 676, slide: { words: -145, key: -105 }, note: 680, egg: { zoom: .25, dy: 0 } };
+    logo: { size: 170, y: 127 }, key: 676, slide: { words: -145, key: -105 }, note: 680, egg: { zoom: .25, dy: -16, note: 228 } };
   const WIDE = { W: 720, H: 360, from: [['A MORSE ENIGMA', 146]], rows: [[['AN', 'ISOMER', 'GAME'], 232]],
-    logo: { size: 136, y: 66 }, key: 324, slide: { words: -34, key: -22 }, note: 344, egg: { zoom: .45, dy: 14 } };
+    logo: { size: 136, y: 66 }, key: 324, slide: { words: -34, key: -22 }, note: 344, egg: { zoom: 1, dy: 0, note: 145 } };
 
   const clamp = x => Math.max(0, Math.min(1, x)), ease = x => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
 
@@ -327,13 +327,13 @@
     g.globalAlpha = 1; note();
   }
 
-  // the line at the bottom, in "Watch the intro" only: how to close it, or, during the egg, what it shows
+  // in "Watch the intro" only: how to close it, at the bottom, and during the egg, what it shows, under the logo
   function note() {
     if (!replay) return;
     const shut = still ? 1 : clamp((t - END - HOLD) / .6), e = egg < 0 ? 0 : Math.min(clamp(egg / .6), clamp((EGG.length - egg) / .6));
     g.fillStyle = '#FFF7EA';
-    for (const [k, a] of [['close', .55 * shut * (1 - e)], ['egg', e]]) if (a > 0) {
-      g.save(); g.globalAlpha = a; g.translate(L.W / 2, L.note); g.fill(NOTES[k]); g.restore();
+    for (const [k, a, y] of [['close', .55 * shut * (1 - e), L.note], ['egg', e, L.egg.note]]) if (a > 0) {
+      g.save(); g.globalAlpha = a; g.translate(L.W / 2, y); g.fill(NOTES[k]); g.restore();
     }
   }
 

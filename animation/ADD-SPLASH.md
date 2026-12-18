@@ -100,17 +100,10 @@ Checked on Dec 17 2026. Look at the code before relying on them.
 **Rum-Runner** (`rum-runner-app`): done and committed. The button is at the end of How to play, after "Privacy
 policy": the user moved both there from Settings on Dec 17 2026.
 
-**WordX** (`HangX`, package `com.blogspot.monktues.hangx`): these steps were tried on a scratch copy, on Android 10 and
-17, and worked. There is no `assets` folder yet.
-- Step 3: the end of `MainActivity.onCreate`, after `animateMenuIn()`. There is an early `return` before that.
-- Step 4: in `activity_settings.xml`, above the `Space` over the Close button, styled like "Clear all" (`names_clear`).
-- Step 5 **is needed**, because `ScreenHelper` catches the Back key. In `SettingsActivity.onCreate`:
-
-```java
-ScreenHelper.onBack(this, () -> {
-    if (!IsomerSplash.skip(this)) saveAndExit();
-});
-```
+**WordX** (`HangX`, package `com.blogspot.monktues.hangx`): done, tested on Android 10 and 17, and committed; it
+shipped in 2.15.0 (Dec 18 2026). The splash plays at the end of `MainActivity.onCreate`, after `animateMenuIn()`.
+"Watch the intro" is the last thing on How to Play, an underlined link under "Read the full notices": the user moved
+it there from Settings. How to Play doesn't catch the Back key, so step 5 wasn't needed.
 
 **Amazing Mammal Quiz** (`AmazingMammalQuiz`): done, tested and committed. It has no settings screen, so
 the button is at the bottom of How to Play. Its `IsomerSplash.java` is slightly older than the one here and

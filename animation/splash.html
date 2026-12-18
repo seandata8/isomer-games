@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash screen preview</title>
+<style>
+  @font-face { font-family: Fredoka; src: url(fredoka.ttf); font-weight: 300 700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #FFF7EA; color: #3D1F38; font: 500 16px/1.4 Fredoka, system-ui, sans-serif; }
+  #phone { position: relative; width: 360px; height: 720px; background: #4A2545; border-radius: 36px; overflow: hidden; cursor: pointer; }
+  #logo { position: absolute; left: 60px; top: 110px; width: 240px; height: 240px; }
+  #enjoy { position: absolute; left: 0; right: 0; top: 372px; text-align: center; color: #FFF7EA; font-size: 34px; font-weight: 500; }
+  .tile { position: absolute; left: 0; top: 0; width: 43px; height: 46px; border-radius: 11px; display: grid; place-items: center; font-size: 30px; font-weight: 600; color: #3D1F38; will-change: transform; }
+  button { font: inherit; color: #fff; background: #4A2545; border: 0; border-radius: 99px; padding: .6rem 1.4rem; cursor: pointer; }
+</style>
+<div id="phone" role="img" aria-label="Enjoy some mirages, rearranging into Enjoy Isomer Games">
+  <canvas id="logo" width="480" height="480"></canvas>
+  <div id="enjoy">Enjoy</div>
+</div>
+<button id="again">Play again</button>
+<script src="bullvalene-spin.js"></script>
+<script>
+  // letter, start [row, column], end [row, column], colour, [start, end] of its move in seconds, height of its hop
+  // columns are measured in tiles from the middle of the row, so SOME does not move at all
+  const CREAM = '#FFF7EA', CORAL = '#EE9A6B', YELLOW = '#FFD36E', GREEN = '#9FC6A8';
+  const LETTERS = [
+    ['S', [0, -1.5], [0, -1.5], CREAM], ['O', [0, -.5], [0, -.5], CREAM], ['M', [0, .5], [0, .5], CREAM], ['E', [0, 1.5], [0, 1.5], CREAM],
+    ['I', [1, -2], [0, -2.5], CORAL, [1.5, 2.1], 0],
+    ['R', [1, -1], [0, 2.5], CORAL, [1.6, 2.6], 0],
+    ['M', [1, -3], [1, 0], YELLOW, [2.45, 3.1], 26],
+    ['G', [1, 1], [1, -2], YELLOW, [2.45, 3.1], -40],
+    ['A', [1, 0], [1, -1], GREEN, [2.45, 3.1], 0],
+    ['E', [1, 2], [1, 1], GREEN, [2.45, 3.1], 0],
+    ['S', [1, 3], [1, 2], GREEN, [2.45, 3.1], 0],
+  ];
+  const PITCH = 47, ROW = 54, TOP = 436, END = 4.2, phone = document.getElementById('phone');
+  const tiles = LETTERS.map(l => {
+    const d = document.createElement('div'); d.className = 'tile'; d.textContent = l[0]; d.style.background = l[3];
+    d.setAttribute('aria-hidden', 'true'); phone.append(d); return d;
+  });
+  const ease = x => { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+  const logo = new BullvaleneSpin.Player(document.getElementById('logo'));
+  function show(t) {
+    if (logo.draw) logo.draw(t);
+    const fade = Math.min(1, t / .35); document.getElementById('enjoy').style.opacity = fade;
+    LETTERS.forEach((l, i) => {
+      const [, a, b, , when, hop] = l, p = when ? ease((t - when[0]) / (when[1] - when[0])) : 0, up = Math.sin(Math.PI * p);
+      let x = a[1] + (b[1] - a[1]) * p, y = a[0] + (b[0] - a[0]) * p;
+      let px = 180 + x * PITCH - 21.5, py = TOP + y * ROW - (hop || 0) * up;
+      if (l[0] === 'R') {            // slides along under the row, then up into its place
+        const c = 1 - p, bx = [a[1], a[1] + .6, b[1] + .9, b[1]], by = [1, 3.1, 2.6, 0];      // a smooth curve
+        const at = k => c ** 3 * k[0] + 3 * c * c * p * k[1] + 3 * c * p * p * k[2] + p ** 3 * k[3];
+        px = 180 + Math.min(at(bx), 3.2) * PITCH - 21.5; py = TOP + at(by) * ROW;
+      }
+      const pop = 1 + .10 * up;
+      tiles[i].style.transform = `translate(${px}px,${py}px) scale(${pop})`;
+      tiles[i].style.zIndex = up > .01 && (l[3] === CORAL || hop) ? 2 : 1; tiles[i].style.opacity = fade;
+    });
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, q = new URLSearchParams(location.search).get('t');
+  let t0 = null;
+  function tick(now) { if (t0 === null) t0 = now; show((now - t0) / 1000); requestAnimationFrame(tick); }
+  if (q !== null) show(+q); else if (still) show(END); else requestAnimationFrame(tick);
+  const replay = () => { if (q === null && !still) t0 = null; };
+  document.getElementById('again').onclick = replay; phone.onclick = replay;
+</script>
+</html>

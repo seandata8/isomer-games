@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Morse enigma</title>
+<style>
+  @font-face { font-family: Fredoka; src: url(fredoka.ttf); font-weight: 300 700; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #FFF7EA; color: #3D1F38; font: 500 16px/1.4 Fredoka, system-ui, sans-serif; }
+  #phone { position: relative; width: 360px; height: 720px; background: #4A2545; border-radius: 36px; overflow: hidden; cursor: pointer; }
+  #logo { position: absolute; left: 95px; top: 42px; width: 170px; height: 170px; }
+  #code { position: absolute; inset: 0; width: 360px; height: 720px; }
+  #logo, .tile { will-change: transform; }
+  .tile { position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 27px; font-weight: 600; color: #3D1F38; }
+  button { font: inherit; color: #fff; background: #4A2545; border: 0; border-radius: 99px; padding: .6rem 1.4rem; cursor: pointer; }
+</style>
+<div id="phone" role="img" aria-label="The words A Morse enigma. A telegraph key taps out Morse code for An Isomer Game, then the letters rearrange under the code to spell it">
+  <canvas id="logo" width="510" height="510"></canvas>
+  <canvas id="code" width="1080" height="2160"></canvas>
+</div>
+<div><button id="again">Play again</button></div>
+<script src="bullvalene-spin.js"></script>
+<script>
+  // ---- timing, in seconds. UNIT is the length of one dot; a dash is 3 dots, and the gap inside a letter is 1 dot.
+  // Real Morse leaves 3 dots between letters and 7 between words; these are stretched so that the pauses are easy to see.
+  const TAP = .9, UNIT = .05, LETTER_GAP = 6, WORD_GAP = 11, PAUSE = .4, MOVE = 1.1, STAGGER = .16;
+  const SPEED = 1.2;                                    // plays everything this much faster than the times above
+
+  const FROM = ['A MORSE', 'ENIGMA'], TO = ['AN', 'ISOMER', 'GAME'], COLOUR = ['#FFF7EA', '#FFD36E', '#EE9A6B'];
+  const MORSE = { A: '.-', E: '.', G: '--.', I: '..', M: '--', N: '-.', O: '---', R: '.-.', S: '...' };
+  const SLIDE = { logo: 0, words: -145, key: -105 };    // how far each part slides at the end: this puts the words in the middle of the screen
+
+  const $ = id => document.getElementById(id), phone = $('phone'), g = $('code').getContext('2d');
+  const clamp = x => Math.max(0, Math.min(1, x)), ease = x => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2; };
+
+  // the letters' places: x and y are the middle of each round tile
+  const start = FROM.flatMap((w, r) => { const n = w.replace(' ', '').length + (w.includes(' ') ? .5 : 0); let x = 180 - (n - 1) * 24;
+    return [...w].flatMap(c => { if (c === ' ') { x += 24; return []; } const l = { c, x, y: 262 + r * 50 }; x += 48; return [l]; }); });
+  const end = TO.flatMap((w, r) => [...w].map((c, i) => ({ c, r, x: 180 + (i - (w.length - 1) / 2) * 54, y: 428 + r * 84 })));
+
+  // when each dot and dash starts and stops
+  let u = 0; const marks = [];
+  end.forEach((l, n) => {
+    if (n) u += end[n - 1].r === l.r ? LETTER_GAP : WORD_GAP;
+    l.marks = [...MORSE[l.c]].map((s, i) => { if (i) u += 1; const m = { s, on: TAP + u * UNIT, off: TAP + (u += s === '-' ? 3 : 1) * UNIT }; marks.push(m); return m; });
+  });
+  end.forEach((l, n) => { l.go = TAP + u * UNIT + PAUSE + n * STAGGER; });      // the letters set off once the whole code is tapped
+  const LAND = end.at(-1).go + MOVE, END = LAND + .9;
+
+  // pair equal letters so that they travel the least
+  const tiles = [];
+  for (const c of new Set(start.map(l => l.c))) {
+    const s = start.filter(l => l.c === c), e = end.filter(l => l.c === c); let best = null;
+    (function go(left, got, cost) {
+      if (!left.length) { if (!best || cost < best.cost) best = { cost, got }; return; }
+      left.forEach((x, i) => { const f = s[got.length]; go(left.filter((_, j) => j !== i), [...got, x], cost + (f.x - x.x) ** 2 + (f.y - x.y) ** 2); });
+    })(e, [], 0);
+    s.forEach((f, i) => { const l = best.got[i], d = document.createElement('div'); d.className = 'tile'; d.textContent = c; d.style.background = COLOUR[l.r]; d.setAttribute('aria-hidden', 'true'); phone.append(d);
+      tiles.push({ f, l, d, bow: (l.x - f.x) * .35 }); });
+  }
+
+  // ---- the telegraph key, seen from the side. down: 0 = resting, 1 = pressed ----
+  function key(x, y, down) {
+    const box = (c, a, b, w, h, q) => { g.fillStyle = c; g.beginPath(); g.roundRect(a, b, w, h, q); g.fill(); };
+    g.save(); g.translate(x, y);
+    box('#8A4C1B', -72, 4, 144, 12, 5); box('#C98443', -72, 0, 144, 11, 5);                          // wooden base
+    box('#C9983C', 18, -13, 12, 14, 2); box('#FFF7EA', 20, -15, 8, 4, 1.5);                         // contact under the arm
+    box('#C9983C', -56, -12, 12, 13, 2);                                                             // stop at the back
+    g.fillStyle = '#C9983C'; g.beginPath(); g.moveTo(-26, 1); g.lineTo(-19, -32); g.lineTo(-7, -32); g.lineTo(0, 1); g.fill();  // stand
+    g.save(); g.translate(-13, -25); g.rotate((-5 + 8.5 * down) * Math.PI / 180);                    // the arm rocks on the stand
+    box('#FFD36E', -47, -4, 108, 8, 4); box('#FFE7AE', -43, -3, 100, 2.4, 1.2);
+    box('#C9983C', -40, -11, 6, 20, 2); box('#C9983C', 34, 3, 6, 6, 1.5);                            // screw, and the contact on the arm
+    box('#C9983C', 55, -11, 5, 9, 1); box('#B9603A', 43, -17, 29, 8, 4); box('#EE9A6B', 45, -24, 25, 11, 5.5);   // knob
+    g.restore();
+    g.fillStyle = '#FFF7EA'; g.beginPath(); g.arc(-13, -25, 3.2, 0, 7); g.fill();
+    g.restore();
+  }
+
+  const logo = new BullvaleneSpin.Player($('logo'));
+  function show(t) {
+    const fade = clamp(t / .35), close = ease((t - LAND + .7) / 1.4), rows = SLIDE.words * close;
+    logo.draw(t);
+    $('logo').style.opacity = fade; $('logo').style.transform = `translateY(${SLIDE.logo * close}px)`;
+
+    g.setTransform(3, 0, 0, 3, 0, 0); g.clearRect(0, 0, 360, 720);
+    g.globalAlpha = fade; key(180, 676 + SLIDE.key * close, Math.max(...marks.map(m => Math.min(clamp((t - m.on + .02) / .025), clamp((m.off + .025 - t) / .025)))));
+    g.translate(0, rows);
+    for (const l of end) {
+      const seen = clamp((t - l.marks[0].on) / .12), lit = t > l.go + MOVE * .8 ? Math.sin(Math.PI * clamp((t - l.go - MOVE * .8) / .35)) : 0;
+      g.strokeStyle = COLOUR[l.r]; g.globalAlpha = .35 * seen; g.lineWidth = 1.5; g.beginPath(); g.arc(l.x, l.y, 20, 0, 7); g.stroke();    // the empty place
+      const DOT = 6.5, size = s => s === '-' ? 14.5 : DOT, wide = l.marks.reduce((w, m) => w + size(m.s), 3.5 * (l.marks.length - 1)); let x = l.x - wide / 2;
+      g.globalAlpha = 1; g.fillStyle = COLOUR[l.r];
+      for (const m of l.marks) {
+        if (t > m.on) { const w = DOT + (size(m.s) - DOT) * clamp((t - m.on) / (m.off - m.on)), h = DOT + 2 * lit; g.beginPath(); g.roundRect(x - lit * .6, l.y - 32 - h / 2, w + lit * 1.2, h, h / 2); g.fill(); }
+        x += size(m.s) + 3.5;
+      }
+    }
+    for (const { f, l, d, bow } of tiles) {
+      const e = ease((t - l.go) / MOVE), c = 1 - e, up = Math.sin(Math.PI * e);
+      const x = f.x + (l.x - f.x) * e + bow * up * .5, y = f.y * c + (l.y + rows) * e;
+      d.style.transform = `translate(${x - 21}px,${y - 21}px) scale(${1 + .12 * up})`; d.style.zIndex = up > .01 ? 2 : 1; d.style.opacity = fade;
+    }
+  }
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, q = new URLSearchParams(location.search).get('t');
+  let t0 = null; const replay = () => { if (q === null && !still) t0 = performance.now(); };
+  $('again').onclick = replay; phone.onclick = replay;
+  document.fonts.load('600 27px Fredoka').then(() => {
+    if (q !== null) show(+q); else if (still) show(END);
+    else requestAnimationFrame(function tick(now) { if (t0 === null) t0 = now; show(Math.max(0, (now - t0) / 1000 * SPEED)); requestAnimationFrame(tick); });
+    document.body.dataset.ready = 1; 
+  });
+</script>
+</html>

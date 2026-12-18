@@ -8,3 +8,8 @@
 __pycache__/
 .idea/
 .DS_Store
+
+# Kept on the Mac only
+/reference/
+/animation/*.gif
+/animation/*.mp4

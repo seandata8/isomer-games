@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullvalene animation preview</title>
+<style>
+  body { margin: 0; padding: 2rem 1rem; background: #FFF7EA; color: #3D1F38; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  main { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+  figure { margin: 0; width: min(380px, 90vw); }
+  canvas { display: block; width: 100%; aspect-ratio: 1; background: #4A2545; border-radius: 22%; }
+  figcaption { margin-top: .75rem; }
+</style>
+<h1>Bullvalene</h1>
+<main>
+  <figure><canvas data-bullvalene-spin></canvas><figcaption><b>Spinning</b>: one turn every 8 seconds.</figcaption></figure>
+  <figure><canvas data-bullvalene></canvas><figcaption><b>Rearranging</b>: 12 steps, 26 seconds. Every carbon ends up back where it started.</figcaption></figure>
+</main>
+<script src="bullvalene-spin.js"></script>
+<script src="bullvalene.js"></script>
+</html>

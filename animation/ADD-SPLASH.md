@@ -4,7 +4,7 @@ For a Claude Code session working in one of the Android game projects. It adds t
 
 1. **The splash screen** ("A Morse enigma" turns into "An Isomer Game"), over the game's first screen, the first time
    the game is ever opened and never again by itself. It lasts about 11 seconds.
-2. **A "Watch the intro" button** on the settings screen, which plays it again.
+2. **A "Watch the intro" link** at the end of How to Play, which plays it again.
 
 A tap or Back skips it. With animations turned off on the phone, it shows a still picture for about 2 seconds.
 
@@ -47,20 +47,21 @@ and after anything that colours the status bar. If `onCreate` can return early, 
 IsomerSplash.showOnce(this);    // the studio's splash screen, the first time only
 ```
 
-**4. Add the button.** It goes near the bottom of the settings screen, with the other small or "about" items (privacy
-policy, version), above any Close or Done button. Label it exactly **Watch the intro**. Make it match the buttons already
-on that screen, and keep it a secondary button, not the main one. It runs:
+**4. Add the button.** It goes at the very end of the How to Play screen, after any credits, privacy policy or other
+small links, where Rum-Runner, WordX and Mammal Quiz have it (the user moved it there from Settings in the first two). Label it exactly **Watch the intro**. Make
+it match the small links or secondary buttons already on that screen, not the main button. It runs:
 
 ```java
 IsomerSplash.show(this);        // "this" is the activity on screen
 ```
 
-It plays over the settings screen, which is still there afterwards. If the game has no settings screen, use the bottom
-of How to Play, and tell the user.
+It plays over How to Play, which is still there afterwards. If the game has no How to Play screen, put it near the
+bottom of the settings screen instead, with the other small or "about" items, above any Close or Done button, and tell
+the user.
 
 **5. Check Back.** In most games there is nothing to do. The exception is a game that catches the Back key in its
 `Window.Callback` or in `dispatchKeyEvent`, before its views see it. There, on Android 12 and older, Back would close the
-settings screen instead of the intro. In that screen's own Back handler, write:
+screen instead of the intro. In that screen's own Back handler, write:
 
 ```java
 if (!IsomerSplash.skip(this)) goBack();     // goBack(): whatever Back did before
@@ -77,8 +78,8 @@ newest Android version, and the oldest one there is an emulator for that the gam
       player's progress**): the splash plays to the end, then the game is there and works.
 - [ ] Second launch: no splash.
 - [ ] First launch again, then Back during the splash: it skips to the game, and the app stays open.
-- [ ] Watch the intro: plays in full and returns to the settings screen. A tap skips it. Back skips it and stays on the
-      settings screen. A second Back leaves settings as usual.
+- [ ] Watch the intro: plays in full and returns to the screen it was started from. A tap skips it. Back skips it and
+      stays on that screen. A second Back leaves the screen as usual.
 - [ ] It covers the whole screen, including any title bar, and the status bar icons go back to how they were.
 - [ ] The button looks right in the game's other colour schemes or dark mode.
 - [ ] If release builds use `minifyEnabled true`, test a release build too.
@@ -109,7 +110,9 @@ it there from Settings. How to Play doesn't catch the Back key, so step 5 wasn't
 the button is at the bottom of How to Play. Its `IsomerSplash.java` is slightly older than the one here and
 works fine there, so there's no need to replace it.
 
-**Acey-Deucy** (`AceyDeucey`): **it doesn't build at the moment**, with or without the splash, so that comes first. The
+**Acey-Deucy** (`AceyDeucey`): it has no How to Play screen, so the button goes on Settings. **The notes below are from
+Dec 17 2026 and may be out of date:** since then the project was put in git and renamed to `io.github.seandata8.aceydeucy`
+(Android 10 and newer), so check whether it builds now. Earlier notes: **it doesn't build at the moment**, with or without the splash, so that comes first. The
 Java files are in `com.example.aceydeucy`, but the `namespace` in `app/build.gradle` is `com.monktues.blogspot.aceydeucy`,
 so `R` isn't found. The activity names in the manifest (`com.example.com.monktues...`) match neither. Discuss the fix with
 the user, and don't change the `applicationId`: Google Play identifies the game by it.

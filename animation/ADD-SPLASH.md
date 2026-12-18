@@ -6,7 +6,13 @@ For a Claude Code session working in one of the Android game projects. It adds t
    the game is ever opened and never again by itself. It lasts about 11 seconds.
 2. **A "Watch the intro" link** at the end of How to Play, which plays it again.
 
-A tap or Back skips it. With animations turned off on the phone, it shows a still picture for about 2 seconds.
+The first time, it closes by itself, and a tap or Back skips it. "Watch the intro" doesn't close by itself: at the end it
+waits, with "Tap anywhere to close" at the bottom, and a tap or Back closes it. There a tap on the logo plays an easter
+egg: the molecule goes through all four of its isomers and back, with "Here are all four isomers" at the bottom. With
+animations turned off on the phone, it shows a still picture (for about 2 seconds the first time).
+
+**A game that already has the splash** needs only step 2 below, to copy both files again (the Java too, or the logo
+egg doesn't work), then the test. Nothing else in the game changes.
 
 ## The files
 
@@ -78,8 +84,10 @@ newest Android version, and the oldest one there is an emulator for that the gam
       player's progress**): the splash plays to the end, then the game is there and works.
 - [ ] Second launch: no splash.
 - [ ] First launch again, then Back during the splash: it skips to the game, and the app stays open.
-- [ ] Watch the intro: plays in full and returns to the screen it was started from. A tap skips it. Back skips it and
-      stays on that screen. A second Back leaves the screen as usual.
+- [ ] Watch the intro: plays in full, then stays, with "Tap anywhere to close" at the bottom. A tap on the logo plays
+      the easter egg (about 19 seconds, "Here are all four isomers" at the bottom), and it's still there afterwards.
+      A tap anywhere else closes it and returns to the screen it was started from. Back closes it too, also during
+      the egg, and stays on that screen. A second Back leaves the screen as usual.
 - [ ] It covers the whole screen, including any title bar, and the status bar icons go back to how they were.
 - [ ] The button looks right in the game's other colour schemes or dark mode.
 - [ ] If release builds use `minifyEnabled true`, test a release build too.
@@ -107,8 +115,8 @@ shipped in 2.15.0 (Dec 18 2026). The splash plays at the end of `MainActivity.on
 it there from Settings. How to Play doesn't catch the Back key, so step 5 wasn't needed.
 
 **Amazing Mammal Quiz** (`AmazingMammalQuiz`): done, tested and committed. It has no settings screen, so
-the button is at the bottom of How to Play. Its `IsomerSplash.java` is slightly older than the one here and
-works fine there, so there's no need to replace it.
+the button is at the bottom of How to Play. Its `IsomerSplash.java` is older than the one here: replace it too when
+updating, or the logo egg in Watch the intro won't work.
 
 **Acey-Deucy** (`AceyDeucey`): it has no How to Play screen, so the button goes on Settings. **The notes below are from
 Dec 17 2026 and may be out of date:** since then the project was put in git and renamed to `io.github.seandata8.aceydeucy`
@@ -125,6 +133,8 @@ the user, and don't change the `applicationId`: Google Play identifies the game 
 ## Changing the splash itself
 
 Change the originals here, then copy them into each game again. To look at the page, open `isomer-splash.html` in a
-browser: click to replay it, or add `#still` to the address for the final picture. Two rules:
+browser: click to replay it, or add `#still` to the address for the final picture, or `#replay` for Watch the intro
+(then click the logo for the egg). The logo and its egg are copies of `fluorobullvalene-spin.js` and
+`fluorobullvalene-egg.js`. Two rules:
 - **No sound.** The user doesn't want sound in their games.
 - It has to run in the old WebView on Android 10 (about Chrome 91), so no newer JavaScript or canvas features.

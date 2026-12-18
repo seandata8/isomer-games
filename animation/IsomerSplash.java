@@ -24,8 +24,9 @@ import android.window.OnBackInvokedDispatcher;
 
 /**
  * The Isomer Games splash screen, "A Morse enigma" (assets/splash.html), over the game the first time
- * the game is ever opened, and again whenever someone asks for it ("Watch the intro"). A tap or Back
- * skips it. It can't get in the game's way: if the page doesn't load, it closes by itself, and it counts
+ * the game is ever opened, and again whenever someone asks for it ("Watch the intro"). The first time,
+ * it closes by itself, and a tap or Back skips it. "Watch the intro" waits for a tap or Back at the end
+ * instead, and a tap on the logo there plays an easter egg: the molecule goes through all four isomers. It can't get in the game's way: if the page doesn't load, it closes by itself, and it counts
  * as seen from the moment it appears.
  *
  * The same file works in every Isomer Games app (Android 7 and newer); only the package line differs.
@@ -41,8 +42,10 @@ public final class IsomerSplash extends FrameLayout {
 
     private final Window window;
     private final Runnable giveUp = this::close;
+    private final boolean replay;                     // "Watch the intro"
     private WebView web;
     private boolean closing;
+    private float tapX = -1, tapY = -1;               // where the last touch went down
     private int oldBars;                              // how the game had the status and navigation bar icons
     private Object backCallback;
 
@@ -51,14 +54,18 @@ public final class IsomerSplash extends FrameLayout {
         SharedPreferences sp = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         if (sp.getBoolean(KEY_SEEN, false)) return;
         sp.edit().putBoolean(KEY_SEEN, true).apply();
-        show(activity);
+        open(activity, false);
     }
 
-    /** Over whatever screen is showing, which is still there afterwards. */
+    /** "Watch the intro": over whatever screen is showing, which is still there afterwards. */
     public static void show(Activity activity) {
+        open(activity, true);
+    }
+
+    private static void open(Activity activity, boolean replay) {
         if (showing(activity) != null) return;
         // on the window itself, so it covers a title bar too
-        ((ViewGroup) activity.getWindow().getDecorView()).addView(new IsomerSplash(activity), new LayoutParams(-1, -1));
+        ((ViewGroup) activity.getWindow().getDecorView()).addView(new IsomerSplash(activity, replay), new LayoutParams(-1, -1));
     }
 
     /**
@@ -83,12 +90,13 @@ public final class IsomerSplash extends FrameLayout {
     }
 
     @SuppressLint({"SetJavaScriptEnabled", "JavascriptInterface"})
-    private IsomerSplash(Activity activity) {
+    private IsomerSplash(Activity activity, boolean replay) {
         super(activity);
         window = activity.getWindow();
+        this.replay = replay;
         setBackgroundColor(PLUM);
-        setContentDescription("An Isomer Game. Tap to skip.");
-        setOnClickListener(v -> close());
+        setContentDescription(replay ? "An Isomer Game. Tap to close." : "An Isomer Game. Tap to skip.");
+        setOnClickListener(v -> tapped());
 
         setFocusableInTouchMode(true);                // to be given the Back key
         if (Build.VERSION.SDK_INT >= 26) setDefaultFocusHighlightEnabled(false);   // (or Android tints it)
@@ -116,7 +124,7 @@ public final class IsomerSplash extends FrameLayout {
         addView(web, new LayoutParams(-1, -1));
         // with animations turned off on the phone, the page shows only the finished picture
         boolean moving = Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled();
-        web.loadUrl(moving ? PAGE : PAGE + "#still");
+        web.loadUrl(PAGE + (moving ? (replay ? "#replay" : "") : (replay ? "#still,replay" : "#still")));
         postDelayed(giveUp, LOAD_LIMIT);
         lightIcons();
     }
@@ -137,6 +145,21 @@ public final class IsomerSplash extends FrameLayout {
     @Override
     public boolean onInterceptTouchEvent(MotionEvent e) {
         return true;                                  // a tap anywhere is a tap on the splash, not on the page in it
+    }
+
+    @SuppressLint("ClickableViewAccessibility")      // (the click itself still goes through performClick)
+    @Override
+    public boolean onTouchEvent(MotionEvent e) {
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { tapX = e.getX(); tapY = e.getY(); }
+        return super.onTouchEvent(e);
+    }
+
+    /** The first time, any tap skips. In "Watch the intro", the page plays the egg if the tap was on the logo. */
+    private void tapped() {
+        float x = tapX, y = tapY, d = getResources().getDisplayMetrics().density;
+        tapX = tapY = -1;                             // (a click from TalkBack has no place: it closes)
+        if (!replay || web == null || x < 0) { close(); return; }
+        web.evaluateJavascript("window.tap ? tap(" + x / d + ", " + y / d + ") : false", r -> { if (!"true".equals(r)) close(); });
     }
 
     private void close() {

@@ -19,8 +19,9 @@ The logo is fluorobullvalene, a molecule that keeps switching between four isome
 | <img src="images/amazing-mammal-quiz.svg" width="48" alt="Amazing Mammal Quiz icon"> | [Amazing Mammal Quiz](https://seandata8.github.io/isomer-games/games/amazing-mammal-quiz.html) | Name the mammal in the photo: over 1,100 pictures, from shrews to whales. |
 | <img src="images/rum-runner.svg" width="48" alt="Rum-Runner icon"> | [Rum-Runner](https://seandata8.github.io/isomer-games/games/rum-runner.html) | A rummy race against the computer. |
 | <img src="images/acey-deucy.svg" width="48" alt="Acey-Deucy icon"> | [Acey-Deucy](https://seandata8.github.io/isomer-games/games/acey-deucy.html) | The classic backgammon-family race game, with the famous 1-2 roll. |
+| <img src="images/royal-ur.svg" width="48" alt="Royal Ur icon"> | [Royal Ur](https://seandata8.github.io/isomer-games/games/royal-ur.html) | The Royal Game of Ur, played for 3,000 years: race a friend or the AI. |
 
-All four are coming soon to Google Play.
+All five are coming soon to Google Play.
 
 ## The website
 

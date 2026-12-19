@@ -18,6 +18,7 @@ rearranged into something new.
 - [Amazing Mammal Quiz](games/amazing-mammal-quiz.qmd)
 - [Rum-Runner](games/rum-runner.qmd)
 - [Acey-Deucy](games/acey-deucy.qmd)
+- [Royal Ur](games/royal-ur.qmd)
 
 ## Contact {#contact}
 

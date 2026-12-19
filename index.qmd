@@ -64,6 +64,18 @@ The classic backgammon-family race game with the famous 1-2 roll. Play a friend 
 [Learn more](games/acey-deucy.qmd){.btn-outline}
 :::
 
+::: {.game-card}
+![](images/royal-ur.svg){fig-alt="Royal Ur icon"}
+
+### Royal Ur
+
+The Royal Game of Ur, played for 3,000 years. Race your seven stones home, land on rosettes to roll again, and play a friend or the AI.
+
+[Coming soon to Google Play]{.coming-soon}
+
+[Learn more](games/royal-ur.qmd){.btn-outline}
+:::
+
 :::
 
 ```{=html}

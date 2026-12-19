@@ -33,6 +33,8 @@ website:
             text: Rum-Runner
           - href: games/acey-deucy.qmd
             text: Acey-Deucy
+          - href: games/royal-ur.qmd
+            text: Royal Ur
       - href: about.qmd
         text: About
       - href: privacy.qmd

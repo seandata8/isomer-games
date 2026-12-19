@@ -1,0 +1,51 @@
+---
+pagetitle: "Royal Ur"
+---
+
+::: {.narrow}
+
+::: {.game-header}
+![](../images/royal-ur.svg){fig-alt="Royal Ur icon"}
+
+::: {}
+# Royal Ur
+
+[The Royal Game of Ur: played for 3,000 years. Your turn!]{.tagline}
+
+[Coming soon to Google Play]{.coming-soon}
+
+<!-- When the app is live, replace the line above with:
+[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.seandata8.urgame){.btn-play}
+-->
+:::
+:::
+
+## About the game
+
+The Royal Game of Ur is one of the oldest board games we know. Its boards were found
+in the royal tombs of Ur, in what is now southern Iraq, and are about 4,500 years old.
+People played it across the ancient Middle East for some 3,000 years. Its rules
+survive on a clay tablet from 177 BC, which Irving Finkel of the British Museum
+worked out.
+
+It's a race: roll the dice and move your seven stones along your path and off the
+board before your opponent does. In the middle lane your paths cross, and landing on
+an opponent's stone sends it back to the start. **Land on a rosette and you roll
+again**, and a stone on the middle rosette is safe.
+
+## Features
+
+- **Play a friend or the AI:** two people on one phone, or the AI at Easy, Medium or Hard
+- **A strong AI:** Hard learned from perfect play and looks two rolls ahead
+- **Ancient odds:** two eight-sided dice that roll 0 to 4, with the same odds as the four pyramid-shaped dice of the original
+- **Winning chances:** an option that shows each move's chance of winning, to learn which moves are strong
+- **Continue game:** pick up an unfinished game where you left off
+- A wooden board with the ancient squares, and How to Play with pictures
+- No ads, no account, and it works offline
+
+## Support
+
+Questions or feedback? See our [contact information](../about.qmd#contact).
+Read our [Privacy Policy](../privacy.qmd).
+
+:::

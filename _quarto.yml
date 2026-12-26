@@ -31,10 +31,10 @@ website:
             text: Amazing Mammal Quiz
           - href: games/rum-runner.qmd
             text: Rum-Runner
-          - href: games/acey-deucy.qmd
-            text: Acey-Deucy
           - href: games/royal-ur.qmd
             text: Royal Ur
+          - href: games/acey-deucy.qmd
+            text: Acey-Deucy
       - href: about.qmd
         text: About
       - href: privacy.qmd

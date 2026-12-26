@@ -72,16 +72,20 @@ $border-radius: 0.75rem;
   }
 }
 
-/* Grid of game cards */
+/* Grid of game cards: 3 across, and a shorter last row is centered */
 .game-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
   max-width: 64rem;
   margin: 0 auto 3rem;
 }
 
 .game-card {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  @media (max-width: 991.98px) { flex-basis: calc((100% - 1.5rem) / 2); }
+  @media (max-width: 575.98px) { flex-basis: 100%; }
   background: #fff;
   border-radius: 1.25rem;
   padding: 1.75rem 1.5rem;
